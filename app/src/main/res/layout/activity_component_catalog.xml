@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/layoutContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/sip_space_32">
+
+        <!-- Header Component -->
+        <include
+            android:id="@+id/viewHeader"
+            layout="@layout/view_page_header" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/sip_screen_padding">
+
+            <!-- Card Status Operasional Buka -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_12"
+                android:text="STATUS OPERASIONAL (BUKA)" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:background="@drawable/bg_status_card"
+                android:padding="@dimen/sip_card_padding">
+
+                <TextView
+                    android:id="@+id/tvStatusOverline"
+                    style="@style/TextAppearance.SipOlah.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="STATUS OPERASIONAL"
+                    android:textColor="#E3F1E8"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/chipBuka"
+                    style="@style/TextAppearance.SipOlah.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_pilah"
+                    android:paddingHorizontal="@dimen/sip_space_8"
+                    android:paddingVertical="@dimen/sip_space_4"
+                    android:text="Buka"
+                    android:textColor="@color/sip_primary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvStatusTitle"
+                    style="@style/TextAppearance.SipOlah.StatusTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sip_space_12"
+                    android:text="Bank sampah buka"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatusOverline" />
+
+                <TextView
+                    android:id="@+id/tvStatusSub"
+                    style="@style/TextAppearance.SipOlah.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sip_space_4"
+                    android:text="Siap menerima setoran warga"
+                    android:textColor="#E3F1E8"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatusTitle" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card Status Operasional Tutup -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:text="STATUS OPERASIONAL (TUTUP)" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:background="@drawable/bg_status_card_closed"
+                android:padding="@dimen/sip_card_padding">
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="STATUS OPERASIONAL"
+                    android:textColor="#EEF5F0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_diolah"
+                    android:paddingHorizontal="@dimen/sip_space_8"
+                    android:paddingVertical="@dimen/sip_space_4"
+                    android:text="Tutup"
+                    android:textColor="@color/sip_text_secondary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.StatusTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sip_space_12"
+                    android:text="Bank sampah tutup"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Buttons Showcase -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:text="TOMBOL / BUTTONS" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.SipOlah.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:text="Tombol Utama (Primary)"
+                app:icon="@drawable/ic_add" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.SipOlah.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:text="Tombol Tonal (Secondary)" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.SipOlah.Button.Destructive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:text="Tombol Destruktif (Keluar / Hapus)"
+                app:icon="@drawable/ic_logout" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sip_button_height"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:background="@drawable/bg_dashed_primary">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/sip_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.SipOlah.Button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sip_space_8"
+                        android:text="Tambah Baris (Garis Putus)"
+                        android:textColor="@color/sip_primary" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Card Showcase -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:text="KARTU &amp; STRIP DATA" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SipOlah.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                app:contentPadding="@dimen/sip_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.SipOlah.CardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Umar (SPL-24016)" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sip_space_8"
+                        android:background="@drawable/bg_strip"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/sip_space_8">
+
+                        <TextView
+                            style="@style/TextAppearance.SipOlah.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="21 Mei 2025" />
+
+                        <TextView
+                            style="@style/TextAppearance.SipOlah.Chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip_pilah"
+                            android:paddingHorizontal="@dimen/sip_space_8"
+                            android:paddingVertical="@dimen/sip_space_4"
+                            android:text="Menunggu Pilah"
+                            android:textColor="@color/sip_primary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Form Inputs Showcase -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:text="INPUT FORMULIR" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.SipOlah.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:hint="Nama warga">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter"
+                    android:text="Budi Santoso" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Empty State Component -->
+            <TextView
+                style="@style/TextAppearance.SipOlah.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:text="KEADAAN KOSONG (EMPTY STATE)" />
+
+            <include layout="@layout/view_empty_state" />
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

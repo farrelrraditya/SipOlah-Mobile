@@ -16,5 +16,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Ketuk teks welcome untuk membuka ComponentCatalogActivity (khusus debug Fokus 0.3)
+        findViewById<android.view.View>(R.id.tvWelcome)?.setOnClickListener {
+            startActivity(android.content.Intent(this, com.example.sipolahmobile.ui.feature.ComponentCatalogActivity::class.java))
+        }
     }
 }

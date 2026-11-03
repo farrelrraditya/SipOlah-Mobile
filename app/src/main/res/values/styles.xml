@@ -125,4 +125,132 @@
         <item name="android:textSize">11sp</item>
         <item name="android:fontFamily">@font/inter</item>
     </style>
+
+    <!-- Component Styles (Widget.SipOlah.*) -->
+
+    <!-- Primary Button -->
+    <style name="Widget.SipOlah.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/sip_primary</item>
+        <item name="android:textColor">@color/sip_white</item>
+        <item name="android:minHeight">@dimen/sip_button_height</item>
+        <item name="cornerRadius">@dimen/sip_radius_button</item>
+        <item name="android:textAppearance">@style/TextAppearance.SipOlah.Button</item>
+        <item name="iconTint">@color/sip_white</item>
+    </style>
+
+    <!-- Tonal Button -->
+    <style name="Widget.SipOlah.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/sip_primary_container</item>
+        <item name="android:textColor">@color/sip_primary</item>
+        <item name="android:minHeight">@dimen/sip_button_height</item>
+        <item name="cornerRadius">@dimen/sip_radius_button</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">#4D1F6B3F</item>
+        <item name="android:textAppearance">@style/TextAppearance.SipOlah.Button</item>
+        <item name="iconTint">@color/sip_primary</item>
+    </style>
+
+    <!-- Destructive Button -->
+    <style name="Widget.SipOlah.Button.Destructive" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/sip_error_container</item>
+        <item name="android:textColor">@color/sip_error</item>
+        <item name="android:minHeight">@dimen/sip_button_height</item>
+        <item name="cornerRadius">@dimen/sip_radius_button</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/sip_error_border</item>
+        <item name="android:textAppearance">@style/TextAppearance.SipOlah.Button</item>
+        <item name="iconTint">@color/sip_error</item>
+    </style>
+
+    <!-- Text / Link Button -->
+    <style name="Widget.SipOlah.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/sip_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.SipOlah.Button</item>
+    </style>
+
+    <!-- Card -->
+    <style name="Widget.SipOlah.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/sip_radius_card</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/sip_white</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- TextInput Outlined Form -->
+    <style name="Widget.SipOlah.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/sip_radius_field</item>
+        <item name="boxBackgroundColor">@color/sip_input_bg</item>
+        <item name="boxStrokeColor">@color/sip_input_border</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/sip_text_secondary</item>
+        <item name="errorTextColor">@color/sip_error</item>
+        <item name="boxStrokeErrorColor">@color/sip_error</item>
+    </style>
+
+    <!-- Dropdown Field -->
+    <style name="Widget.SipOlah.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/sip_radius_field</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/sip_radius_field</item>
+        <item name="boxBackgroundColor">@color/sip_input_bg</item>
+        <item name="boxStrokeColor">@color/sip_input_border</item>
+    </style>
+
+    <!-- Switch -->
+    <style name="Widget.SipOlah.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/sip_white</item>
+        <item name="trackTint">@color/sip_primary</item>
+    </style>
+
+    <!-- Chip Filter -->
+    <style name="Widget.SipOlah.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">50dp</item>
+        <item name="chipBackgroundColor">@color/sip_white</item>
+        <item name="chipStrokeColor">@color/sip_input_border</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SipOlah.Chip</item>
+    </style>
+
+    <!-- Bottom Nav -->
+    <style name="Widget.SipOlah.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/sip_white</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.SipOlah.BottomNav.Indicator</item>
+        <item name="itemIconTint">@color/sip_primary</item>
+        <item name="itemTextColor">@color/sip_text_primary</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.SipOlah.Nav</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.SipOlah.Nav</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.SipOlah.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sip_primary_container</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SipOlah.Pill</item>
+    </style>
+
+    <!-- Snackbar -->
+    <style name="Widget.SipOlah.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/sip_primary</item>
+        <item name="android:textColor">@color/sip_white</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SipOlah.Field</item>
+    </style>
+
+    <!-- Overlays for Dialog & Sheet -->
+    <style name="ThemeOverlay.SipOlah.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.SipOlah.BottomSheet.Modal</item>
+    </style>
+
+    <style name="Widget.SipOlah.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.SipOlah.Sheet</item>
+        <item name="backgroundTint">@color/sip_white</item>
+    </style>
+
+    <style name="ThemeOverlay.SipOlah.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearance">@style/ShapeAppearance.SipOlah.Dialog</item>
+        <item name="backgroundTint">@color/sip_white</item>
+    </style>
 </resources>
