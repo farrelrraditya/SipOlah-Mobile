@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing Token -->
+    <dimen name="sip_space_2">2dp</dimen>
+    <dimen name="sip_space_4">4dp</dimen>
+    <dimen name="sip_space_8">8dp</dimen>
+    <dimen name="sip_space_12">12dp</dimen>
+    <dimen name="sip_space_16">16dp</dimen>
+    <dimen name="sip_space_20">20dp</dimen>
+    <dimen name="sip_space_24">24dp</dimen>
+    <dimen name="sip_space_28">28dp</dimen>
+    <dimen name="sip_space_32">32dp</dimen>
+
+    <!-- Component Padding & Margins -->
+    <dimen name="sip_screen_padding">16dp</dimen>
+    <dimen name="sip_card_padding">16dp</dimen>
+
+    <!-- Radii -->
+    <dimen name="sip_radius_card">16dp</dimen>
+    <dimen name="sip_radius_field">12dp</dimen>
+    <dimen name="sip_radius_button">12dp</dimen>
+    <dimen name="sip_radius_strip">12dp</dimen>
+    <dimen name="sip_radius_dialog">24dp</dimen>
+    <dimen name="sip_radius_sheet">28dp</dimen>
+
+    <!-- Heights & Dimensions -->
+    <dimen name="sip_field_height">48dp</dimen>
+    <dimen name="sip_button_height">48dp</dimen>
+    <dimen name="sip_bottom_nav_height">64dp</dimen>
+    <dimen name="sip_avatar_size">40dp</dimen>
+    <dimen name="sip_avatar_size_large">64dp</dimen>
+    <dimen name="sip_avatar_size_medium">46dp</dimen>
+</resources>

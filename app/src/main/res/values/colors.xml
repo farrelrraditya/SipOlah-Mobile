@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Background Gradient -->
+    <color name="sip_bg_top">#F4FAF6</color>
+    <color name="sip_bg_bottom">#5F9C78</color>
+
+    <!-- Primary & Brand -->
+    <color name="sip_primary">#1F6B3F</color>
+    <color name="sip_primary_light">#2A7F4D</color>
+    <color name="sip_primary_container">#E3F1E8</color>
+
+    <!-- Text -->
+    <color name="sip_text_primary">#14301F</color>
+    <color name="sip_text_secondary">#5B6B61</color>
+    <color name="sip_white">#FFFFFF</color>
+
+    <!-- Surfaces & Cards -->
+    <color name="sip_surface">#FFFFFF</color>
+    <color name="sip_strip_bg">#EEF5F0</color>
+    <color name="sip_closed_card">#4A5A50</color>
+
+    <!-- Inputs & Forms -->
+    <color name="sip_input_bg">#FAFDFB</color>
+    <color name="sip_input_border">#CFE0D5</color>
+    <color name="sip_readonly_bg">#EAEFEB</color>
+
+    <!-- Status & Alerts: Error / Destructive -->
+    <color name="sip_error">#D94B4B</color>
+    <color name="sip_error_container">#FDF1F1</color>
+    <color name="sip_error_border">#F0C4C4</color>
+
+    <!-- Status & Alerts: Warning / Waiting Pay -->
+    <color name="sip_warning">#E8A317</color>
+    <color name="sip_warning_container">#FBEFC9</color>
+    <color name="sip_warning_text">#7A5200</color>
+
+    <!-- Status: Published -->
+    <color name="sip_published_bg">#E4F0C8</color>
+    <color name="sip_published_text">#3E5A12</color>
+
+    <!-- Info Tint -->
+    <color name="sip_info_tint">#E1EAF3</color>
+
+    <!-- Scrim Overlay -->
+    <color name="sip_scrim">#66000000</color>
 </resources>

@@ -1,9 +1,33 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SipOlahMobile" parent="Theme.Material3.Light.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Theme: Theme.SipOlah based on Material 3 Light NoActionBar -->
+    <style name="Theme.SipOlah" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/sip_primary</item>
+        <item name="colorOnPrimary">@color/sip_white</item>
+        <item name="colorPrimaryContainer">@color/sip_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sip_primary</item>
+
+        <!-- Surfaces & Canvas -->
+        <item name="colorSurface">@color/sip_surface</item>
+        <item name="colorOnSurface">@color/sip_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sip_text_secondary</item>
+
+        <!-- Error & Outline -->
+        <item name="colorError">@color/sip_error</item>
+        <item name="colorOutline">@color/sip_input_border</item>
+
+        <!-- Window Appearance -->
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Typography Family -->
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
     </style>
 
-    <style name="Theme.SipOlahMobile" parent="Base.Theme.SipOlahMobile" />
+    <!-- Legacy / Alias for backward compatibility if any reference uses Theme.SipOlahMobile -->
+    <style name="Theme.SipOlahMobile" parent="Theme.SipOlah" />
 </resources>
