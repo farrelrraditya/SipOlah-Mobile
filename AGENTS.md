@@ -21,9 +21,16 @@ Antigravity WAJIB membaca dan mematuhi seluruh aturan di bawah sebelum mengerjak
 ### 2. UI: XML + ViewBinding (BUKAN Compose)
 - **DILARANG** menggunakan Jetpack Compose dalam bentuk apa pun.
 - Semua layout menggunakan XML (View system) dengan ViewBinding diaktifkan.
-- Arsitektur: **Single Activity + Fragment, MVVM + Repository**.
-- Navigasi: **Navigation Component** (`nav_graph.xml`) + `BottomNavigationView`.
-- **Tanpa Safe Args** — argumen antar layar lewat Bundle dengan konstanta kunci.
+- Arsitektur: **Satu Activity per layar, MVVM + Repository** (keputusan dosen; menggantikan Single Activity + Fragment dari PRD Induk).
+- **Struktur Activity:**
+  - `SplashActivity` — launcher, tanpa bottom nav
+  - `LoginActivity` — tanpa bottom nav
+  - `BerandaActivity` (tab 1), `KumpulActivity` (tab 2), `OlahActivity` (tab 3), `PengaturanActivity` (tab 4) — semua mewarisi `BaseTabActivity` yang berisi `BottomNavigationView`
+  - `AntrianBaruActivity` dan `PilahActivity` — tanpa bottom nav
+- Navigasi antar layar: **`Intent` + `startActivity()` / `finish()`**; argumen lewat `Intent.putExtra()` dengan konstanta kunci.
+- **Tidak menggunakan** Navigation Component / `nav_graph.xml` / NavController / Safe Args.
+- `BaseTabActivity`: parent class berisi `BottomNavigationView`, logika highlight tab aktif, dan guard login. Keempat Activity tab mewarisi ini.
+- Back stack dikelola oleh Android Activity back stack. Gunakan flag Intent (`FLAG_ACTIVITY_REORDER_TO_FRONT`) saat berpindah antar tab agar Activity tidak dibuat ulang.
 - Daftar: **RecyclerView + ListAdapter + DiffUtil**. Jangan pakai `notifyDataSetChanged`.
 - Sheet: `BottomSheetDialogFragment`. Dialog: `DialogFragment` atau `MaterialAlertDialogBuilder`.
 
@@ -84,20 +91,22 @@ Antigravity WAJIB membaca dan mematuhi seluruh aturan di bawah sebelum mengerjak
 | No | Hal | Keputusan |
 | -- | --- | --------- |
 | 1  | UI toolkit | XML (View system), BUKAN Compose — diwajibkan dosen |
-| 2  | Penyimpanan sesi | SharedPreferences (`sipolah_session`) lewat `SessionManager` |
-| 3  | Status Buka/Tutup | Tabel `app_setting` di Room, reaktif lewat Flow |
-| 4  | Antrian salah input | Tombol **Batalkan Antrian** (menghapus nota MENUNGGU_PILAH) |
-| 5  | Saklar simulasi luring | Selalu tampil di bagian paling bawah Beranda; keadaan TIDAK disimpan |
-| 6  | Rumus stok material | Rincian nota MENUNGGU_BAYAR+SELESAI + penyesuaian stok − bahan batch |
-| 7  | Pilah belum selesai, keluar | Tidak disimpan sebagai draf; tampil dialog "Buang perubahan?" |
-| 8  | Nomor sama, nama sama | Warga dipakai ulang (reuse) |
-| 9  | Nomor sama, nama beda | Ditolak: "Nomor sudah terdaftar atas nama {nama}" |
-| 10 | Satuan Paving Plastik | **buah** |
-| 11 | Teks strip Riwayat Olah | Disesuaikan per status hasil (lihat PRD Induk 10.4) |
-| 12 | Format desimal berat | Titik sebagai pemisah desimal |
-| 13 | Inisial avatar | Dua huruf pertama dari kata pertama, kapital (Admin Sumberarum → AD) |
-| 14 | FAB Tambah saat Tutup | Tidak diblokir |
-| 15 | Ketuk avatar AD di header | Membuka Pengaturan |
+| 2  | Arsitektur navigasi | **Satu Activity per layar** (diwajibkan dosen) + `BaseTabActivity` untuk 4 tab |
+| 3  | Navigasi | `Intent` + `startActivity()` / `finish()` + `putExtra()` dengan konstanta kunci |
+| 4  | Penyimpanan sesi | SharedPreferences (`sipolah_session`) lewat `SessionManager` |
+| 5  | Status Buka/Tutup | Tabel `app_setting` di Room, reaktif lewat Flow |
+| 6  | Antrian salah input | Tombol **Batalkan Antrian** (menghapus nota MENUNGGU_PILAH) |
+| 7  | Saklar simulasi luring | Selalu tampil di bagian paling bawah Beranda; keadaan TIDAK disimpan |
+| 8  | Rumus stok material | Rincian nota MENUNGGU_BAYAR+SELESAI + penyesuaian stok − bahan batch |
+| 9  | Pilah belum selesai, keluar | Tidak disimpan sebagai draf; tampil dialog "Buang perubahan?" |
+| 10 | Nomor sama, nama sama | Warga dipakai ulang (reuse) |
+| 11 | Nomor sama, nama beda | Ditolak: "Nomor sudah terdaftar atas nama {nama}" |
+| 12 | Satuan Paving Plastik | **buah** |
+| 13 | Teks strip Riwayat Olah | Disesuaikan per status hasil (lihat PRD Induk 10.4) |
+| 14 | Format desimal berat | Titik sebagai pemisah desimal |
+| 15 | Inisial avatar | Dua huruf pertama dari kata pertama, kapital (Admin Sumberarum → AD) |
+| 16 | FAB Tambah saat Tutup | Tidak diblokir |
+| 17 | Ketuk avatar AD di header | Membuka PengaturanActivity |
 
 ## Peta Fokus (Referensi Cepat)
 
