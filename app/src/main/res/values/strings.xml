@@ -1,3 +1,89 @@
 <resources>
     <string name="app_name">SipOlah Mobile</string>
+
+    <!-- Common -->
+    <string name="confirm">Konfirmasi</string>
+    <string name="yes">Ya</string>
+    <string name="no">Batal</string>
+    <string name="tutup">Tutup</string>
+    <string name="kembali">Kembali</string>
+
+    <!-- Antrian Baru -->
+    <string name="antrian_header_caption">Setoran baru</string>
+    <string name="antrian_header_title">Tambah Setoran</string>
+    <string name="antrian_section_data_warga">1. Data warga</string>
+    <string name="antrian_label_nama_warga">Nama warga</string>
+    <string name="antrian_hint_nama_warga">Nama lengkap warga</string>
+    <string name="antrian_label_nomor_wa">Nomor WhatsApp</string>
+    <string name="antrian_hint_nomor_wa">08xxxxxxxxxx</string>
+    <string name="antrian_info_strip">Berat dan jenis sampah diisi pada tahap pilah, setelah sampah ditimbang.</string>
+    <string name="antrian_btn_simpan">Simpan Antrian</string>
+    <string name="antrian_error_nama_empty">Nama warga wajib diisi</string>
+    <string name="antrian_error_wa_empty">Nomor WhatsApp wajib diisi</string>
+    <string name="antrian_error_wa_invalid">Format nomor WhatsApp tidak valid</string>
+    <string name="antrian_error_wa_conflict">Nomor sudah terdaftar atas nama %s</string>
+    <string name="antrian_btn_use_existing">Gunakan data ini</string>
+    <string name="antrian_helper_warga_terdaftar">Warga terdaftar</string>
+    <string name="antrian_dialog_discard_title">Buang perubahan?</string>
+    <string name="antrian_dialog_discard_message">Data warga yang diisi belum disimpan.</string>
+    <string name="antrian_dialog_discard_positive">Buang</string>
+    <string name="antrian_dialog_saved_title">Antrian Tersimpan</string>
+    <string name="antrian_dialog_saved_message">%1$s masuk antrian dengan nota %2$s. Lanjut memilah sekarang?</string>
+    <string name="antrian_dialog_saved_btn_kumpul">Kembali ke Kumpul</string>
+    <string name="antrian_dialog_saved_btn_pilah">Lanjut Pilah</string>
+    <string name="antrian_msg_saved_success">Antrian %s tersimpan</string>
+
+    <!-- Pilah -->
+    <string name="pilah_header_title">Pilah Sampah</string>
+    <string name="pilah_section_rincian_sampah">Rincian sampah</string>
+    <string name="pilah_format_n_baris">%d baris</string>
+    <string name="pilah_label_jenis_sampah">Jenis sampah</string>
+    <string name="pilah_label_berat_kg">Berat (kg)</string>
+    <string name="pilah_hint_berat">0,0</string>
+    <string name="pilah_label_nilai">Nilai</string>
+    <string name="pilah_default_nilai">Rp0</string>
+    <string name="pilah_btn_hapus_baris">Hapus baris</string>
+    <string name="pilah_btn_tambah_baris">+ Tambah Baris</string>
+    <string name="pilah_label_total_biaya">Total Biaya</string>
+    <string name="pilah_format_n_jenis_sampah">%d jenis sampah</string>
+    <string name="pilah_btn_tandai_selesai">Tandai Selesai Pilah</string>
+    <string name="pilah_dialog_discard_title">Buang perubahan?</string>
+    <string name="pilah_dialog_discard_message">Rincian sampah yang diisi belum disimpan.</string>
+    <string name="pilah_dialog_discard_positive">Buang</string>
+    <string name="pilah_dialog_discard_negative">Batal</string>
+    <string name="pilah_msg_already_processed">Nota sudah diproses</string>
+    <string name="pilah_msg_success">Pilah selesai. Nota siap dibayar.</string>
+    <string name="pilah_error_weight_zero">Berat harus lebih dari 0</string>
+    <string name="pilah_error_weight_invalid_format">Format berat tidak valid</string>
+    <string name="pilah_error_weight_max">Berat maksimal 99999 kg</string>
+    <string name="pilah_error_unique_waste_types">Jenis sampah pada setiap baris harus berbeda</string>
+
+    <!-- Olah (Pengolahan) -->
+    <string name="olah_header_caption">Kelola proses &amp; hasil</string>
+    <string name="olah_header_title">Pengolahan</string>
+    <string name="olah_tab_sedang_diolah">Sedang Diolah</string>
+    <string name="olah_tab_riwayat">Riwayat Olah</string>
+    <string name="olah_tab_hasil">Hasil Olahan</string>
+    <string name="olah_stock_overline">STOK TERSEDIA</string>
+    <string name="olah_stock_title">Material Siap Olah</string>
+    <string name="olah_fab_create">Buat Batch</string>
+    <string name="olah_btn_tandai_selesai">Tandai Selesai</string>
+    <string name="olah_btn_catat_hasil">Catat Hasil</string>
+    <string name="olah_btn_publikasikan">Publikasikan</string>
+    <string name="olah_empty_title_active">Belum ada batch berjalan</string>
+    <string name="olah_empty_desc_active">Ketuk Buat Batch untuk memulai pengolahan.</string>
+    <string name="olah_empty_title_history">Belum ada riwayat olah</string>
+    <string name="olah_empty_desc_history">Batch yang selesai akan muncul di sini.</string>
+    <string name="olah_empty_title_result">Belum ada hasil olahan</string>
+    <string name="olah_empty_desc_result">Batch yang selesai bisa dicatat hasilnya di sini.</string>
+    <string name="olah_chip_diolah">Sedang Diolah</string>
+    <string name="olah_chip_selesai">Selesai</string>
+    <string name="olah_chip_dicatat">Dicatat</string>
+    <string name="olah_chip_publikasi">Dipublikasikan</string>
+    <string name="olah_format_n_kg_bahan">%s kg bahan</string>
+    <string name="olah_history_strip_belum_dicatat">Selesai diproses dan siap dicatat hasilnya</string>
+    <string name="olah_history_strip_dicatat">Hasil sudah dicatat, siap dipublikasikan</string>
+    <string name="olah_history_strip_publikasi">Hasil sudah dipublikasikan</string>
+    <string name="olah_result_label_weight">Berat hasil</string>
+    <string name="olah_result_label_value">Nilai jual</string>
 </resources>

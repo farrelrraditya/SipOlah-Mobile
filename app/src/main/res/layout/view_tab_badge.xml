@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/tvTabLabel"
+        style="@style/TextAppearance.SipOlah.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/inter"
+        android:text="Tab Label"
+        android:textColor="@color/sip_text_primary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvTabBadge"
+        style="@style/TextAppearance.SipOlah.Chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_tab_badge_circle"
+        android:gravity="center"
+        android:minWidth="18dp"
+        android:minHeight="18dp"
+        android:paddingHorizontal="4dp"
+        android:text="0"
+        android:textColor="@color/sip_text_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

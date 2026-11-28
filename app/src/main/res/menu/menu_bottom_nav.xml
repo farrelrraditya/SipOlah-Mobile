@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_beranda"
+        android:icon="@drawable/ic_home"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/nav_kumpul"
+        android:icon="@drawable/ic_shopping_bag"
+        android:title="Kumpul" />
+    <item
+        android:id="@+id/nav_olah"
+        android:icon="@drawable/ic_recycling"
+        android:title="Olah" />
+    <item
+        android:id="@+id/nav_pengaturan"
+        android:icon="@drawable/ic_settings"
+        android:title="Pengaturan" />
+</menu>

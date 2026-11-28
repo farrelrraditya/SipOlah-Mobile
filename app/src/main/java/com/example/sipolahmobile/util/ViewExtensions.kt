@@ -4,17 +4,27 @@ import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-fun View.applySystemBarInsets(
-    applyTop: Boolean = true,
-    applyBottom: Boolean = true
-) {
+fun View.applyTopSystemBarInset() {
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
-        val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
         v.setPadding(
             v.paddingLeft,
-            if (applyTop) systemBars.top else v.paddingTop,
+            statusBars.top,
             v.paddingRight,
-            if (applyBottom) systemBars.bottom else v.paddingBottom
+            v.paddingBottom
+        )
+        insets
+    }
+}
+
+fun View.applyBottomNavigationBarInset() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
+        val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+        v.setPadding(
+            v.paddingLeft,
+            v.paddingTop,
+            v.paddingRight,
+            navBars.bottom
         )
         insets
     }

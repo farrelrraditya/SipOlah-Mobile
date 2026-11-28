@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sip_surface"
+    android:orientation="vertical">
+
+    <!-- Header Halaman -->
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_page_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/sip_screen_padding"
+            android:paddingTop="@dimen/sip_space_8"
+            android:paddingBottom="@dimen/sip_space_24">
+
+            <!-- Kartu Warga -->
+            <include
+                android:id="@+id/residentCard"
+                layout="@layout/view_resident_card" />
+
+            <!-- Judul Seksi: Rincian sampah & N baris -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_16"
+                android:layout_marginBottom="@dimen/sip_space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/pilah_section_rincian_sampah"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRowCount"
+                    style="@style/TextAppearance.SipOlah.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="1 baris" />
+
+            </LinearLayout>
+
+            <!-- Container Baris Dinamis (LinearLayout, bukan RecyclerView sesuai PRD) -->
+            <LinearLayout
+                android:id="@+id/containerRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Tombol Garis Putus: + Tambah Baris -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddRow"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sip_button_height"
+                android:layout_marginTop="@dimen/sip_space_4"
+                android:layout_marginBottom="@dimen/sip_space_16"
+                android:background="@drawable/bg_dashed_primary"
+                android:fontFamily="@font/inter"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/pilah_btn_tambah_baris"
+                android:textColor="@color/sip_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:strokeColor="@android:color/transparent" />
+
+            <!-- Kartu Total Biaya -->
+            <include
+                android:id="@+id/totalBiayaCard"
+                layout="@layout/view_total_biaya" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Panel Bawah Menempel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sip_white"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sip_screen_padding"
+        android:paddingTop="@dimen/sip_space_12"
+        android:paddingBottom="@dimen/sip_space_16">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFinish"
+                style="@style/Widget.SipOlah.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sip_button_height"
+                android:enabled="false"
+                android:text="@string/pilah_btn_tandai_selesai" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/sip_white"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

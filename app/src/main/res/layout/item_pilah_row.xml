@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/sip_space_12"
+    app:cardBackgroundColor="@color/sip_surface"
+    app:cardCornerRadius="@dimen/sip_radius_card"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/sip_input_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/sip_card_padding">
+
+        <!-- Header Baris: Label Jenis Sampah & Badge Nomor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/TextAppearance.SipOlah.FieldLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/pilah_label_jenis_sampah" />
+
+            <FrameLayout
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:background="@drawable/bg_badge_row">
+
+                <TextView
+                    android:id="@+id/tvRowIndex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/inter"
+                    android:textColor="@color/sip_primary"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    tools:text="1" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- Dropdown Jenis Sampah -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilWasteType"
+            style="@style/Widget.SipOlah.Dropdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8">
+
+            <AutoCompleteTextView
+                android:id="@+id/actWasteType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:inputType="none"
+                android:paddingVertical="@dimen/sip_space_12"
+                android:textColor="@color/sip_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Botol Plastik" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Dua Kolom: Berat & Nilai -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_12"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <!-- Kolom Berat -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sip_space_8"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pilah_label_berat_kg" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilWeight"
+                    style="@style/Widget.SipOlah.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sip_space_4"
+                    app:errorEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etWeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter"
+                        android:hint="@string/pilah_hint_berat"
+                        android:inputType="numberDecimal"
+                        android:paddingVertical="@dimen/sip_space_12"
+                        android:textColor="@color/sip_text_primary"
+                        android:textSize="14sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <!-- Kolom Nilai (Read-only) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sip_space_8"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.SipOlah.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pilah_label_nilai" />
+
+                <TextView
+                    android:id="@+id/tvLineValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sip_field_height"
+                    android:layout_marginTop="@dimen/sip_space_4"
+                    android:background="@drawable/bg_readonly_field"
+                    android:fontFamily="@font/inter"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/sip_space_12"
+                    android:text="@string/pilah_default_nilai"
+                    android:textColor="@color/sip_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="Rp3.200" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Tombol Tautan Hapus Baris -->
+        <TextView
+            android:id="@+id/btnDeleteRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/sip_space_4"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/inter"
+            android:paddingHorizontal="@dimen/sip_space_8"
+            android:paddingVertical="@dimen/sip_space_4"
+            android:text="@string/pilah_btn_hapus_baris"
+            android:textColor="@color/sip_error"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

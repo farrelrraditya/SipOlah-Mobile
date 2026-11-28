@@ -162,6 +162,34 @@
         <item name="iconTint">@color/sip_error</item>
     </style>
 
+    <!-- Small Button Variants (PRD Tahap 2 bagian 3.6: height 36dp, text 12sp SemiBold) -->
+    <style name="Widget.SipOlah.Button.Primary.Small" parent="Widget.SipOlah.Button.Primary">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.SipOlah.Button.Tonal.Small" parent="Widget.SipOlah.Button.Tonal">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.SipOlah.Button.Destructive.Small" parent="Widget.SipOlah.Button.Destructive">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
     <!-- Text / Link Button -->
     <style name="Widget.SipOlah.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:textColor">@color/sip_primary</item>

@@ -41,6 +41,13 @@
     <!-- Info Tint -->
     <color name="sip_info_tint">#E1EAF3</color>
 
+    <!-- Badge Background on Tab -->
+    <color name="sip_badge_bg">#DCE8DF</color>
+
+    <!-- Olah Module Colors -->
+    <color name="sip_amount_text">#A8642A</color>
+    <color name="sip_info_teal">#2E7D7A</color>
+
     <!-- Scrim Overlay -->
     <color name="sip_scrim">#66000000</color>
 </resources>

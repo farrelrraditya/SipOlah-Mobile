@@ -13,15 +13,46 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SipOlah">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.feature.splash.SplashActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.SipOlah">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.feature.login.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.feature.beranda.BerandaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.feature.kumpul.KumpulActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.feature.olah.OlahActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.feature.pengaturan.PengaturanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.feature.antrian.AntrianBaruActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.feature.pilah.PilahActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".ui.feature.ComponentCatalogActivity"
             android:exported="false"
