@@ -194,7 +194,7 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
                 binding.emptyState.root.visibility = View.GONE
                 binding.rvOlah.visibility = View.VISIBLE
 
-                batchAdapter.mode = BatchAdapterMode.ACTIVE
+                batchAdapter.setDisplayMode(BatchAdapterMode.ACTIVE)
                 binding.rvOlah.adapter = activeConcatAdapter
 
                 val currentActive = viewModel.activeBatches.value.orEmpty()
@@ -203,7 +203,7 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
             }
             OlahTab.RIWAYAT -> {
                 binding.fabCreate.hide()
-                batchAdapter.mode = BatchAdapterMode.HISTORY
+                batchAdapter.setDisplayMode(BatchAdapterMode.HISTORY)
                 binding.rvOlah.adapter = batchAdapter
 
                 val currentFinished = viewModel.finishedBatches.value.orEmpty()
@@ -212,7 +212,7 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
             }
             OlahTab.HASIL -> {
                 binding.fabCreate.hide()
-                batchAdapter.mode = BatchAdapterMode.RESULT
+                batchAdapter.setDisplayMode(BatchAdapterMode.RESULT)
                 binding.rvOlah.adapter = batchAdapter
 
                 val currentFinished = viewModel.finishedBatches.value.orEmpty()

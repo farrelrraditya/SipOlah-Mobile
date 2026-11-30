@@ -13,6 +13,7 @@ import com.example.sipolahmobile.databinding.ItemBatchBinding
 import com.example.sipolahmobile.domain.model.BatchStatus
 import com.example.sipolahmobile.domain.model.ResultState
 import com.example.sipolahmobile.util.RupiahFormat
+import com.example.sipolahmobile.util.StockMath
 import com.example.sipolahmobile.util.WeightFormat
 
 enum class BatchAdapterMode {
@@ -27,6 +28,15 @@ class BatchAdapter(
     private val onRecordResultClick: (BatchListItem) -> Unit = {},
     private val onPublishClick: (BatchListItem) -> Unit = {}
 ) : ListAdapter<BatchListItem, BatchAdapter.BatchViewHolder>(BatchDiffCallback) {
+
+    fun setDisplayMode(newMode: BatchAdapterMode) {
+        if (mode != newMode) {
+            mode = newMode
+            if (itemCount > 0) {
+                notifyItemRangeChanged(0, itemCount)
+            }
+        }
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BatchViewHolder {
         val binding = ItemBatchBinding.inflate(
@@ -59,10 +69,11 @@ class BatchAdapter(
             binding.tvType.text = item.typeName
             binding.tvPic.text = item.picName
 
-            val totalKgStr = if (item.totalMaterialKg % 1.0 == 0.0) {
-                item.totalMaterialKg.toLong().toString()
+            val roundedTotal = StockMath.round(item.totalMaterialKg)
+            val totalKgStr = if (roundedTotal % 1.0 == 0.0) {
+                roundedTotal.toLong().toString()
             } else {
-                item.totalMaterialKg.toString()
+                roundedTotal.toString()
             }
             binding.tvMaterial.text = context.getString(R.string.olah_format_n_kg_bahan, totalKgStr)
 
