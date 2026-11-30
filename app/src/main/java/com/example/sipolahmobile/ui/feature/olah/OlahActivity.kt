@@ -96,6 +96,17 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
 
         // 5. Observe ViewModel
         observeData()
+
+        // 6. Fragment result dari BuatBatchSheetFragment
+        supportFragmentManager.setFragmentResultListener(
+            BuatBatchSheetFragment.REQUEST_KEY,
+            this
+        ) { _, bundle ->
+            val code = bundle.getString(BuatBatchSheetFragment.RESULT_BATCH_CODE)
+            if (!code.isNullOrBlank()) {
+                viewModel.showSnackbar(getString(R.string.olah_create_batch_snackbar_started, code))
+            }
+        }
     }
 
     private fun setupTabs() {
@@ -218,7 +229,9 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
     }
 
     private fun onFabCreateClicked() {
-        // Akan dihubungkan dengan BuatBatchSheetFragment di Fokus O.2
+        if (supportFragmentManager.findFragmentByTag(BuatBatchSheetFragment.TAG) == null) {
+            BuatBatchSheetFragment().show(supportFragmentManager, BuatBatchSheetFragment.TAG)
+        }
     }
 
     private fun onFinishBatchClicked(item: BatchListItem) {

@@ -30,4 +30,9 @@
     <dimen name="sip_avatar_size">40dp</dimen>
     <dimen name="sip_avatar_size_large">64dp</dimen>
     <dimen name="sip_avatar_size_medium">46dp</dimen>
+    <dimen name="sip_divider_height">1dp</dimen>
+    <dimen name="sip_material_weight_width">120dp</dimen>
+    <dimen name="sip_text_15">15sp</dimen>
+    <dimen name="sip_text_14">14sp</dimen>
+    <dimen name="sip_progress_small">20dp</dimen>
 </resources>

@@ -86,4 +86,28 @@
     <string name="olah_history_strip_publikasi">Hasil sudah dipublikasikan</string>
     <string name="olah_result_label_weight">Berat hasil</string>
     <string name="olah_result_label_value">Nilai jual</string>
+
+    <!-- Sheet Buat Batch (O.2) -->
+    <string name="olah_create_batch_title">Buat Batch Baru</string>
+    <string name="olah_create_batch_close_desc">Tutup</string>
+    <string name="olah_create_batch_type_label">Jenis Olahan</string>
+    <string name="olah_create_batch_type_hint">Pilih jenis olahan</string>
+    <string name="olah_create_batch_pic_label">PIC Pengolah</string>
+    <string name="olah_create_batch_pic_hint">Pilih PIC</string>
+    <string name="olah_create_batch_materials_title">Bahan baku</string>
+    <string name="olah_create_batch_stock_format">Stok %s</string>
+    <string name="olah_create_batch_weight_hint">0,0</string>
+    <string name="olah_create_batch_weight_suffix">kg</string>
+    <string name="olah_create_batch_total_label">Total bahan</string>
+    <string name="olah_create_batch_submit">Buat Batch</string>
+    <string name="olah_create_batch_err_type_required">Jenis olahan wajib dipilih</string>
+    <string name="olah_create_batch_err_pic_required">PIC wajib dipilih</string>
+    <string name="olah_create_batch_err_exceeds_stock">Bahan baku melebihi stok</string>
+    <string name="olah_create_batch_err_invalid_weight">Format berat tidak valid</string>
+    <string name="olah_create_batch_err_no_weight">Masukkan berat minimal satu bahan</string>
+    <string name="olah_create_batch_err_no_composition">Komposisi belum diatur, atur di Pengaturan</string>
+    <string name="olah_create_batch_helper_no_pic">Belum ada PIC, tambahkan di Pengaturan.</string>
+    <string name="olah_create_batch_helper_no_type">Belum ada jenis olahan, tambahkan di Pengaturan.</string>
+    <string name="olah_create_batch_snackbar_started">Batch %s dimulai</string>
+    <string name="olah_create_batch_snackbar_failed">Gagal membuat batch</string>
 </resources>

@@ -43,6 +43,10 @@ class OlahViewModel(
         savedStateHandle[KEY_SELECTED_TAB] = tab
     }
 
+    fun showSnackbar(message: String) {
+        _snackbarEvent.value = Event(message)
+    }
+
     fun markFinished(batchId: Long, batchCode: String) {
         viewModelScope.launch {
             when (repository.markFinished(batchId)) {

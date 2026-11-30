@@ -8,6 +8,8 @@ import com.example.sipolahmobile.data.local.dao.ProcessingTypeDao
 import com.example.sipolahmobile.data.local.dao.WasteTypeDao
 import com.example.sipolahmobile.data.local.entity.BatchEntity
 import com.example.sipolahmobile.data.local.entity.BatchMaterialEntity
+import com.example.sipolahmobile.data.local.entity.PicEntity
+import com.example.sipolahmobile.data.local.entity.ProcessingTypeEntity
 import com.example.sipolahmobile.data.local.model.BatchListItem
 import com.example.sipolahmobile.data.local.model.IngredientOption
 import com.example.sipolahmobile.data.local.model.StockItem
@@ -46,6 +48,10 @@ class ProcessingRepository(
             }
         }
     }
+
+    fun getProcessingTypesFlow(): Flow<List<ProcessingTypeEntity>> = processingTypeDao.getAllFlow()
+
+    fun getPicsFlow(): Flow<List<PicEntity>> = picDao.getAllFlow()
 
     fun getBatchListFlow(status: BatchStatus): Flow<List<BatchListItem>> {
         return batchDao.getBatchListItemsFlow(status)
