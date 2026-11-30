@@ -152,4 +152,11 @@
     <string name="beranda_period_hari">Hari</string>
     <string name="beranda_period_minggu">Minggu</string>
     <string name="beranda_period_bulan">Bulan</string>
+
+    <!-- B.2: Beranda Kartu Statistik 2x2 -->
+    <string name="beranda_stat_collected">Sampah terkumpul</string>
+    <string name="beranda_stat_value">Nilai sampah</string>
+    <string name="beranda_stat_result">Hasil olahan</string>
+    <string name="beranda_stat_active_batch">Batch diolah</string>
+    <string name="beranda_stat_placeholder">-</string>
 </resources>

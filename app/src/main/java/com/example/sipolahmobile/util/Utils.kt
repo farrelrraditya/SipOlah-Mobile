@@ -74,10 +74,13 @@ object RupiahFormat {
 
 object WeightFormat {
     fun format(weightKg: Double): String {
-        return if (weightKg % 1.0 == 0.0) {
-            "${weightKg.toLong()} kg"
+        val rounded = BigDecimal.valueOf(weightKg)
+            .setScale(1, RoundingMode.HALF_UP)
+            .toDouble()
+        return if (rounded % 1.0 == 0.0) {
+            "${rounded.toLong()} kg"
         } else {
-            String.format(Locale.US, "%.1f kg", weightKg)
+            String.format(Locale.US, "%.1f kg", rounded)
         }
     }
 }

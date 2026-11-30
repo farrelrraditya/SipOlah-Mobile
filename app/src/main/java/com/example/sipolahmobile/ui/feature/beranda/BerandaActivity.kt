@@ -16,6 +16,8 @@ import com.example.sipolahmobile.domain.model.Period
 import com.example.sipolahmobile.ui.base.BaseTabActivity
 import com.example.sipolahmobile.ui.feature.pengaturan.PengaturanActivity
 import com.example.sipolahmobile.util.Initials
+import com.example.sipolahmobile.util.RupiahFormat
+import com.example.sipolahmobile.util.WeightFormat
 
 class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
 
@@ -33,6 +35,7 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
                 return BerandaViewModel(
                     container.authRepository,
                     container.settingRepository,
+                    container.dashboardRepository,
                     handle
                 ) as T
             }
@@ -53,6 +56,11 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         setupStatusCard()
         setupPeriodFilter()
         observeViewModel()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onResume()
     }
 
     private fun setupHeader() {
@@ -122,6 +130,21 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
             }
             if (binding.chipGroupPeriod.checkedChipId != targetId) {
                 binding.chipGroupPeriod.check(targetId)
+            }
+        }
+
+        viewModel.stats.observe(this) { stats ->
+            if (stats == null) {
+                val placeholder = getString(R.string.beranda_stat_placeholder)
+                binding.tvStatCollectedValue.text = placeholder
+                binding.tvStatValueAmount.text = placeholder
+                binding.tvStatResultValue.text = placeholder
+                binding.tvStatActiveBatchValue.text = placeholder
+            } else {
+                binding.tvStatCollectedValue.text = WeightFormat.format(stats.collectedKg)
+                binding.tvStatValueAmount.text = RupiahFormat.format(stats.valueRp)
+                binding.tvStatResultValue.text = WeightFormat.format(stats.resultKg)
+                binding.tvStatActiveBatchValue.text = stats.activeBatches.toString()
             }
         }
     }

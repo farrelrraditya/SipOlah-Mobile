@@ -38,6 +38,7 @@ abstract class SipOlahDatabase : RoomDatabase() {
     abstract fun depositDao(): DepositDao
     abstract fun stockDao(): StockDao
     abstract fun batchDao(): BatchDao
+    abstract fun dashboardDao(): DashboardDao
 
     companion object {
         @Volatile

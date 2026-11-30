@@ -40,4 +40,6 @@
     <dimen name="sip_text_20">20sp</dimen>
     <dimen name="sip_progress_small">20dp</dimen>
     <dimen name="sip_chip_height">34dp</dimen>
+    <dimen name="sip_stat_icon_box_size">40dp</dimen>
+    <dimen name="sip_stat_icon_size">20dp</dimen>
 </resources>

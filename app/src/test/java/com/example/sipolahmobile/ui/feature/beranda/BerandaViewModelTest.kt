@@ -6,6 +6,7 @@ import androidx.arch.core.executor.TaskExecutor
 import androidx.lifecycle.Observer
 import androidx.lifecycle.SavedStateHandle
 import com.example.sipolahmobile.data.local.entity.AdminUserEntity
+import com.example.sipolahmobile.data.repository.DashboardStats
 import com.example.sipolahmobile.domain.model.Period
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,9 +40,19 @@ class BerandaViewModelTest {
             )
         )
         val openFlow = MutableStateFlow(true)
+        var observeStatsCalls = 0
+        val statsByPeriod = mapOf(
+            Period.HARI to MutableStateFlow(DashboardStats(7.4, 18576L, 4.0, 1)),
+            Period.MINGGU to MutableStateFlow(DashboardStats(25.0, 62000L, 12.0, 1)),
+            Period.BULAN to MutableStateFlow(DashboardStats(110.5, 250000L, 40.0, 1))
+        )
 
         override fun getProfileFlow(): Flow<AdminUserEntity?> = profileFlow
         override fun isOpenFlow(): Flow<Boolean> = openFlow
+        override fun observeStats(period: Period): Flow<DashboardStats> {
+            observeStatsCalls++
+            return statsByPeriod.getValue(period)
+        }
     }
 
     private lateinit var dataSource: FakeDataSource
@@ -96,5 +107,24 @@ class BerandaViewModelTest {
 
         viewModel.isOpen.removeObserver(openObserver)
         viewModel.adminProfile.removeObserver(profileObserver)
+    }
+
+    @Test
+    fun stats_updatesWhenPeriodChanges_andRefreshesOnResume() {
+        var latestStats: DashboardStats? = null
+        val statsObserver = Observer<DashboardStats?> { latestStats = it }
+        viewModel.stats.observeForever(statsObserver)
+
+        assertEquals(7.4, latestStats!!.collectedKg, 0.001)
+        assertEquals(18576L, latestStats!!.valueRp)
+
+        viewModel.selectPeriod(Period.MINGGU)
+        assertEquals(25.0, latestStats!!.collectedKg, 0.001)
+
+        val callsBeforeResume = dataSource.observeStatsCalls
+        viewModel.onResume()
+        assertTrue(dataSource.observeStatsCalls > callsBeforeResume)
+
+        viewModel.stats.removeObserver(statsObserver)
     }
 }
