@@ -1,6 +1,7 @@
 package com.example.sipolahmobile.ui.feature.beranda
 
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
@@ -75,9 +76,19 @@ class BerandaViewModel(
 
     val pending: LiveData<PendingCounts?> = dataSource.observePending().asLiveData()
 
+    // Keadaan simulasi luring hanya disimpan di memori (tidak persisten)
+    private val _offlineSimulated = MutableLiveData(false)
+    val offlineSimulated: LiveData<Boolean> = _offlineSimulated
+
     fun selectPeriod(period: Period) {
         if (savedStateHandle.get<Period>(KEY_SELECTED_PERIOD) != period) {
             savedStateHandle[KEY_SELECTED_PERIOD] = period
+        }
+    }
+
+    fun setOfflineSimulated(enabled: Boolean) {
+        if (_offlineSimulated.value != enabled) {
+            _offlineSimulated.value = enabled
         }
     }
 

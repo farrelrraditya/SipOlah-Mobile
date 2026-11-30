@@ -19,6 +19,42 @@
             android:id="@+id/header"
             layout="@layout/view_page_header" />
 
+        <!-- Banner Peringatan Koneksi (Simulasi Mode Luring) -->
+        <LinearLayout
+            android:id="@+id/bannerOffline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sip_screen_padding"
+            android:layout_marginTop="@dimen/sip_space_4"
+            android:layout_marginBottom="@dimen/sip_space_4"
+            android:background="@drawable/bg_warning_banner"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/sip_space_12"
+            android:paddingVertical="@dimen/sip_space_8"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="@dimen/sip_stat_icon_size"
+                android:layout_height="@dimen/sip_stat_icon_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_info"
+                app:tint="@color/sip_warning_text" />
+
+            <TextView
+                android:id="@+id/tvOfflineBanner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sip_space_8"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter"
+                android:text="@string/beranda_offline_banner"
+                android:textColor="@color/sip_warning_text"
+                android:textSize="@dimen/sip_text_12"
+                android:textStyle="bold" />
+        </LinearLayout>
+
         <!-- 2. Kartu Status Operasional -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/cardStatus"
@@ -618,6 +654,53 @@
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- 6. Baris Saklar Simulasi Mode Luring (tanpa kartu latar) -->
+        <LinearLayout
+            android:id="@+id/layoutOfflineToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sip_screen_padding"
+            android:layout_marginTop="@dimen/sip_space_20"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/sip_space_8">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sip_space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvOfflineTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter"
+                    android:text="@string/beranda_offline_title"
+                    android:textColor="@color/sip_text_primary"
+                    android:textSize="@dimen/sip_text_14"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvOfflineSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sip_space_2"
+                    android:fontFamily="@font/inter"
+                    android:text="@string/beranda_offline_subtitle"
+                    android:textColor="@color/sip_text_secondary"
+                    android:textSize="@dimen/sip_text_12" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchOffline"
+                style="@style/Widget.SipOlah.Switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false" />
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

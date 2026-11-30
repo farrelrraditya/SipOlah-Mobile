@@ -147,4 +147,15 @@ class BerandaViewModelTest {
 
         viewModel.pending.removeObserver(observer)
     }
+
+    @Test
+    fun offlineSimulated_defaultsToFalse_andUpdatesInMemory() {
+        assertEquals(false, viewModel.offlineSimulated.value)
+
+        viewModel.setOfflineSimulated(true)
+        assertEquals(true, viewModel.offlineSimulated.value)
+
+        viewModel.setOfflineSimulated(false)
+        assertEquals(false, viewModel.offlineSimulated.value)
+    }
 }

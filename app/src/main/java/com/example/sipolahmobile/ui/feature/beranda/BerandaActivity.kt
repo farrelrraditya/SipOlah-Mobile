@@ -61,6 +61,7 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         setupStatusCard()
         setupPeriodFilter()
         setupPendingActions()
+        setupOfflineToggle()
         observeViewModel()
     }
 
@@ -109,6 +110,12 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         }
         binding.layoutPendingRecord.setOnClickListener {
             openOlah(OlahTab.HASIL)
+        }
+    }
+
+    private fun setupOfflineToggle() {
+        binding.switchOffline.setOnCheckedChangeListener { _, isChecked ->
+            viewModel.setOfflineSimulated(isChecked)
         }
     }
 
@@ -175,6 +182,13 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
                 binding.tvPendingSortCount.text = pending.sort.toString()
                 binding.tvPendingPayCount.text = pending.pay.toString()
                 binding.tvPendingRecordCount.text = pending.record.toString()
+            }
+        }
+
+        viewModel.offlineSimulated.observe(this) { isOffline ->
+            binding.bannerOffline.visibility = if (isOffline) View.VISIBLE else View.GONE
+            if (binding.switchOffline.isChecked != isOffline) {
+                binding.switchOffline.isChecked = isOffline
             }
         }
     }
