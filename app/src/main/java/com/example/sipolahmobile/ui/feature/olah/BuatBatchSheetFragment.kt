@@ -2,8 +2,6 @@ package com.example.sipolahmobile.ui.feature.olah
 
 import android.app.Dialog
 import android.os.Bundle
-import android.text.InputFilter
-import android.text.Spanned
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +18,7 @@ import com.example.sipolahmobile.R
 import com.example.sipolahmobile.SipOlahApp
 import com.example.sipolahmobile.databinding.ItemBatchMaterialBinding
 import com.example.sipolahmobile.databinding.SheetCreateBatchBinding
+import com.example.sipolahmobile.util.ThreeDecimalInputFilter
 import com.example.sipolahmobile.util.WeightFormat
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -255,21 +254,5 @@ class BuatBatchSheetFragment : BottomSheetDialogFragment() {
         renderedTypeNames = emptyList()
         renderedPicNames = emptyList()
         _binding = null
-    }
-
-    private class ThreeDecimalInputFilter : InputFilter {
-        private val pattern = Regex("^\\d*([.,]\\d{0,3})?$")
-
-        override fun filter(
-            source: CharSequence,
-            start: Int,
-            end: Int,
-            dest: Spanned,
-            dstart: Int,
-            dend: Int
-        ): CharSequence? {
-            val result = StringBuilder(dest).replace(dstart, dend, source.subSequence(start, end).toString()).toString()
-            return if (result.isEmpty() || pattern.matches(result)) null else ""
-        }
     }
 }

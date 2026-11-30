@@ -267,6 +267,9 @@ interface BatchDao {
     """)
     suspend fun getActiveWasteTypesForProcessingType(typeId: Long): List<WasteTypeEntity>
 
+    @Query("SELECT * FROM batch WHERE id = :id")
+    suspend fun getById(id: Long): BatchEntity?
+
     @Query("SELECT code FROM batch ORDER BY id DESC LIMIT 1")
     suspend fun getLastCode(): String?
 

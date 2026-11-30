@@ -118,6 +118,30 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
                 viewModel.markFinished(batchId, batchCode)
             }
         }
+
+        supportFragmentManager.setFragmentResultListener(
+            CatatHasilSheetFragment.REQUEST_KEY,
+            this
+        ) { _, bundle ->
+            val alreadyProcessed = bundle.getBoolean(CatatHasilSheetFragment.RESULT_ALREADY_PROCESSED, false)
+            val batchCode = bundle.getString(CatatHasilSheetFragment.RESULT_BATCH_CODE).orEmpty()
+            if (alreadyProcessed) {
+                viewModel.showSnackbar(getString(R.string.olah_snackbar_already_processed))
+            } else if (batchCode.isNotBlank()) {
+                viewModel.showSnackbar(getString(R.string.olah_snackbar_result_saved, batchCode))
+            }
+        }
+
+        supportFragmentManager.setFragmentResultListener(
+            OlahConfirmDialogFragment.REQUEST_KEY_PUBLISH,
+            this
+        ) { _, bundle ->
+            val batchId = bundle.getLong(OlahConfirmDialogFragment.RESULT_BATCH_ID, -1L)
+            val batchCode = bundle.getString(OlahConfirmDialogFragment.RESULT_BATCH_CODE).orEmpty()
+            if (batchId > 0L) {
+                viewModel.publish(batchId, batchCode)
+            }
+        }
     }
 
     private fun setupTabs() {
@@ -260,11 +284,24 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
     }
 
     private fun onRecordResultClicked(item: BatchListItem) {
-        // Akan dihubungkan dengan CatatHasilSheetFragment di Fokus O.5
+        if (supportFragmentManager.findFragmentByTag(CatatHasilSheetFragment.TAG) == null) {
+            CatatHasilSheetFragment.newInstance(item.id, item.code)
+                .show(supportFragmentManager, CatatHasilSheetFragment.TAG)
+        }
     }
 
     private fun onPublishBatchClicked(item: BatchListItem) {
-        // Akan dihubungkan dengan dialog publikasi di Fokus O.5
+        if (supportFragmentManager.findFragmentByTag(OlahConfirmDialogFragment.TAG) == null) {
+            OlahConfirmDialogFragment.newInstance(
+                requestKey = OlahConfirmDialogFragment.REQUEST_KEY_PUBLISH,
+                batchId = item.id,
+                batchCode = item.code,
+                title = getString(R.string.olah_confirm_publish_title, item.code),
+                message = getString(R.string.olah_confirm_publish_message),
+                positiveText = getString(R.string.olah_confirm_publish_positive),
+                negativeText = getString(R.string.olah_confirm_publish_negative)
+            ).show(supportFragmentManager, OlahConfirmDialogFragment.TAG)
+        }
     }
 
     class EmptyBatchAdapter(

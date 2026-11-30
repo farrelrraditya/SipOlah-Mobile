@@ -116,4 +116,24 @@
     <string name="olah_confirm_finish_message">Batch %s akan dipindahkan ke Riwayat Olah.</string>
     <string name="olah_confirm_finish_negative">Batal</string>
     <string name="olah_confirm_finish_positive">Tandai Selesai</string>
+
+    <!-- O.5: Catat Hasil & Publikasikan -->
+    <string name="olah_catat_hasil_title">Catat Hasil %s</string>
+    <string name="olah_catat_hasil_label_weight">Berat hasil (kg)</string>
+    <string name="olah_catat_hasil_label_value">Nilai jual</string>
+    <string name="olah_catat_hasil_hint_weight">0,000</string>
+    <string name="olah_catat_hasil_hint_value">Rp</string>
+    <string name="olah_catat_hasil_submit">Simpan Hasil</string>
+    <string name="olah_catat_hasil_close_desc">Tutup</string>
+    <string name="olah_err_weight_required">Berat hasil harus lebih dari 0</string>
+    <string name="olah_err_weight_invalid">Format berat tidak valid</string>
+    <string name="olah_err_weight_max">Berat maksimal 99999 kg</string>
+    <string name="olah_err_value_required">Nilai jual harus lebih dari 0</string>
+    <string name="olah_snackbar_result_saved">Hasil %s dicatat</string>
+    <string name="olah_snackbar_result_published">Hasil %s dipublikasikan</string>
+    <string name="olah_snackbar_already_processed">Batch sudah diproses</string>
+    <string name="olah_confirm_publish_title">Publikasikan hasil %s?</string>
+    <string name="olah_confirm_publish_message">Setelah dipublikasikan, hasil tidak dapat diubah.</string>
+    <string name="olah_confirm_publish_negative">Batal</string>
+    <string name="olah_confirm_publish_positive">Publikasikan</string>
 </resources>
