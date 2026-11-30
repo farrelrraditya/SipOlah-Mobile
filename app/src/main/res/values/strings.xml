@@ -159,4 +159,8 @@
     <string name="beranda_stat_result">Hasil olahan</string>
     <string name="beranda_stat_active_batch">Batch diolah</string>
     <string name="beranda_stat_placeholder">-</string>
+    <string name="beranda_pending_title">Perlu Ditindaklanjuti</string>
+    <string name="beranda_pending_sort">Setoran menunggu pilah</string>
+    <string name="beranda_pending_pay">Setoran menunggu bayar</string>
+    <string name="beranda_pending_record">Batch siap dicatat</string>
 </resources>

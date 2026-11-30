@@ -8,6 +8,7 @@ import com.example.sipolahmobile.data.local.entity.AdminUserEntity
 import com.example.sipolahmobile.data.repository.AuthRepository
 import com.example.sipolahmobile.data.repository.DashboardRepository
 import com.example.sipolahmobile.data.repository.DashboardStats
+import com.example.sipolahmobile.data.repository.PendingCounts
 import com.example.sipolahmobile.data.repository.SettingRepository
 import com.example.sipolahmobile.domain.model.Period
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,6 +21,7 @@ interface BerandaDataSource {
     fun getProfileFlow(): Flow<AdminUserEntity?>
     fun isOpenFlow(): Flow<Boolean>
     fun observeStats(period: Period): Flow<DashboardStats>
+    fun observePending(): Flow<PendingCounts>
 }
 
 class RepositoryBerandaDataSource(
@@ -31,6 +33,8 @@ class RepositoryBerandaDataSource(
     override fun isOpenFlow(): Flow<Boolean> = settingRepository.isOpenFlow()
     override fun observeStats(period: Period): Flow<DashboardStats> =
         dashboardRepository.observeStats(period)
+    override fun observePending(): Flow<PendingCounts> =
+        dashboardRepository.observePending()
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -68,6 +72,8 @@ class BerandaViewModel(
     }.flatMapLatest { period ->
         dataSource.observeStats(period)
     }.asLiveData()
+
+    val pending: LiveData<PendingCounts?> = dataSource.observePending().asLiveData()
 
     fun selectPeriod(period: Period) {
         if (savedStateHandle.get<Period>(KEY_SELECTED_PERIOD) != period) {

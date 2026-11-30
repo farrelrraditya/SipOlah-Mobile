@@ -14,6 +14,14 @@ data class DashboardStats(
     val activeBatches: Int
 )
 
+data class PendingCounts(
+    val sort: Int,
+    val pay: Int,
+    val record: Int
+) {
+    val total: Int get() = sort + pay + record
+}
+
 class DashboardRepository(
     private val dashboardDao: DashboardDao,
     private val clock: Clock
@@ -33,5 +41,13 @@ class DashboardRepository(
                 activeBatches = activeBatches
             )
         }
+    }
+
+    fun observePending(): Flow<PendingCounts> = combine(
+        dashboardDao.observePendingSort(),
+        dashboardDao.observePendingPay(),
+        dashboardDao.observePendingRecord()
+    ) { sort, pay, record ->
+        PendingCounts(sort = sort, pay = pay, record = record)
     }
 }

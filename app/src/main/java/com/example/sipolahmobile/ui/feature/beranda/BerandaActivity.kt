@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.lifecycle.AbstractSavedStateViewModelFactory
@@ -12,8 +13,12 @@ import androidx.lifecycle.ViewModel
 import com.example.sipolahmobile.R
 import com.example.sipolahmobile.SipOlahApp
 import com.example.sipolahmobile.databinding.ActivityBerandaBinding
+import com.example.sipolahmobile.domain.model.DepositStatus
+import com.example.sipolahmobile.domain.model.OlahTab
 import com.example.sipolahmobile.domain.model.Period
 import com.example.sipolahmobile.ui.base.BaseTabActivity
+import com.example.sipolahmobile.ui.feature.kumpul.KumpulActivity
+import com.example.sipolahmobile.ui.feature.olah.OlahActivity
 import com.example.sipolahmobile.ui.feature.pengaturan.PengaturanActivity
 import com.example.sipolahmobile.util.Initials
 import com.example.sipolahmobile.util.RupiahFormat
@@ -55,6 +60,7 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         setupHeader()
         setupStatusCard()
         setupPeriodFilter()
+        setupPendingActions()
         observeViewModel()
     }
 
@@ -91,6 +97,18 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
                 else -> Period.HARI
             }
             viewModel.selectPeriod(period)
+        }
+    }
+
+    private fun setupPendingActions() {
+        binding.layoutPendingSort.setOnClickListener {
+            openKumpul(DepositStatus.MENUNGGU_PILAH)
+        }
+        binding.layoutPendingPay.setOnClickListener {
+            openKumpul(DepositStatus.MENUNGGU_BAYAR)
+        }
+        binding.layoutPendingRecord.setOnClickListener {
+            openOlah(OlahTab.HASIL)
         }
     }
 
@@ -147,6 +165,34 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
                 binding.tvStatActiveBatchValue.text = stats.activeBatches.toString()
             }
         }
+
+        viewModel.pending.observe(this) { pending ->
+            if (pending == null || pending.total == 0) {
+                binding.cardPending.visibility = View.GONE
+            } else {
+                binding.cardPending.visibility = View.VISIBLE
+                binding.tvPendingBadge.text = pending.total.toString()
+                binding.tvPendingSortCount.text = pending.sort.toString()
+                binding.tvPendingPayCount.text = pending.pay.toString()
+                binding.tvPendingRecordCount.text = pending.record.toString()
+            }
+        }
+    }
+
+    private fun openKumpul(status: DepositStatus) {
+        val intent = Intent(this, KumpulActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            putExtra(KumpulActivity.EXTRA_TARGET_TAB, status.name)
+        }
+        startActivity(intent)
+    }
+
+    private fun openOlah(tab: OlahTab) {
+        val intent = Intent(this, OlahActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            putExtra(OlahActivity.EXTRA_TARGET_TAB, tab.name)
+        }
+        startActivity(intent)
     }
 
     private fun openPengaturan() {

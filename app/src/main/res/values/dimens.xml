@@ -42,4 +42,8 @@
     <dimen name="sip_chip_height">34dp</dimen>
     <dimen name="sip_stat_icon_box_size">40dp</dimen>
     <dimen name="sip_stat_icon_size">20dp</dimen>
+    <dimen name="sip_bullet_size">8dp</dimen>
+    <dimen name="sip_chevron_size">16dp</dimen>
+    <dimen name="sip_pending_badge_size">26dp</dimen>
+    <dimen name="sip_pending_row_min_height">46dp</dimen>
 </resources>

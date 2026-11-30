@@ -54,4 +54,9 @@
     <!-- Beranda Status Card Overlays -->
     <color name="sip_white_alpha_80">#CCFFFFFF</color>
     <color name="sip_white_alpha_20">#33FFFFFF</color>
+
+    <!-- Beranda Pending Bullets -->
+    <color name="sip_bullet_amber">@color/sip_warning</color>
+    <color name="sip_bullet_red">@color/sip_error</color>
+    <color name="sip_bullet_green">@color/sip_primary</color>
 </resources>

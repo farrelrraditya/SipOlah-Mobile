@@ -7,6 +7,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.SavedStateHandle
 import com.example.sipolahmobile.data.local.entity.AdminUserEntity
 import com.example.sipolahmobile.data.repository.DashboardStats
+import com.example.sipolahmobile.data.repository.PendingCounts
 import com.example.sipolahmobile.domain.model.Period
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,6 +47,7 @@ class BerandaViewModelTest {
             Period.MINGGU to MutableStateFlow(DashboardStats(25.0, 62000L, 12.0, 1)),
             Period.BULAN to MutableStateFlow(DashboardStats(110.5, 250000L, 40.0, 1))
         )
+        val pendingFlow = MutableStateFlow(PendingCounts(sort = 1, pay = 2, record = 1))
 
         override fun getProfileFlow(): Flow<AdminUserEntity?> = profileFlow
         override fun isOpenFlow(): Flow<Boolean> = openFlow
@@ -53,6 +55,7 @@ class BerandaViewModelTest {
             observeStatsCalls++
             return statsByPeriod.getValue(period)
         }
+        override fun observePending(): Flow<PendingCounts> = pendingFlow
     }
 
     private lateinit var dataSource: FakeDataSource
@@ -126,5 +129,22 @@ class BerandaViewModelTest {
         assertTrue(dataSource.observeStatsCalls > callsBeforeResume)
 
         viewModel.stats.removeObserver(statsObserver)
+    }
+
+    @Test
+    fun pending_observesPendingCountsAndComputesTotal() {
+        var latestPending: PendingCounts? = null
+        val observer = Observer<PendingCounts?> { latestPending = it }
+        viewModel.pending.observeForever(observer)
+
+        assertEquals(1, latestPending?.sort)
+        assertEquals(2, latestPending?.pay)
+        assertEquals(1, latestPending?.record)
+        assertEquals(4, latestPending?.total)
+
+        dataSource.pendingFlow.value = PendingCounts(sort = 0, pay = 0, record = 0)
+        assertEquals(0, latestPending?.total)
+
+        viewModel.pending.removeObserver(observer)
     }
 }

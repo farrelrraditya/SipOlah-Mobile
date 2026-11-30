@@ -31,4 +31,13 @@ interface DashboardDao {
 
     @Query("SELECT COUNT(*) FROM batch WHERE status = 'DIOLAH'")
     fun observeActiveBatches(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM deposit WHERE status = 'MENUNGGU_PILAH'")
+    fun observePendingSort(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM deposit WHERE status = 'MENUNGGU_BAYAR'")
+    fun observePendingPay(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM batch WHERE status = 'SELESAI' AND result_state = 'BELUM_DICATAT'")
+    fun observePendingRecord(): Flow<Int>
 }

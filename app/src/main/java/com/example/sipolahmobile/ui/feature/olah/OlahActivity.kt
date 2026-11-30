@@ -142,6 +142,22 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
                 viewModel.publish(batchId, batchCode)
             }
         }
+
+        handleIntentExtras(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntentExtras(intent)
+    }
+
+    private fun handleIntentExtras(intent: Intent?) {
+        val targetTabName = intent?.getStringExtra(EXTRA_TARGET_TAB)
+        if (targetTabName != null) {
+            val tab = runCatching { OlahTab.valueOf(targetTabName) }.getOrNull() ?: return
+            viewModel.setSelectedTab(tab)
+        }
     }
 
     private fun setupTabs() {
@@ -339,5 +355,9 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
                 binding.tvEmptySubtitle.text = subtitle
             }
         }
+    }
+
+    companion object {
+        const val EXTRA_TARGET_TAB = "extra_target_tab"
     }
 }
