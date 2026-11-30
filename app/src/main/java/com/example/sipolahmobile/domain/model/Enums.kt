@@ -23,3 +23,9 @@ enum class OlahTab {
     HASIL
 }
 
+enum class Period {
+    HARI,
+    MINGGU,
+    BULAN
+}
+

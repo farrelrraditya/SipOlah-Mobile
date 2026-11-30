@@ -50,4 +50,8 @@
 
     <!-- Scrim Overlay -->
     <color name="sip_scrim">#66000000</color>
+
+    <!-- Beranda Status Card Overlays -->
+    <color name="sip_white_alpha_80">#CCFFFFFF</color>
+    <color name="sip_white_alpha_20">#33FFFFFF</color>
 </resources>

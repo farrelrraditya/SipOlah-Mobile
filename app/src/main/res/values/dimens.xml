@@ -34,5 +34,10 @@
     <dimen name="sip_material_weight_width">120dp</dimen>
     <dimen name="sip_text_15">15sp</dimen>
     <dimen name="sip_text_14">14sp</dimen>
+    <dimen name="sip_text_12">12sp</dimen>
+    <dimen name="sip_text_11">11sp</dimen>
+    <dimen name="sip_text_18">18sp</dimen>
+    <dimen name="sip_text_20">20sp</dimen>
     <dimen name="sip_progress_small">20dp</dimen>
+    <dimen name="sip_chip_height">34dp</dimen>
 </resources>

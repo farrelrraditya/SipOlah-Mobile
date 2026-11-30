@@ -136,4 +136,20 @@
     <string name="olah_confirm_publish_message">Setelah dipublikasikan, hasil tidak dapat diubah.</string>
     <string name="olah_confirm_publish_negative">Batal</string>
     <string name="olah_confirm_publish_positive">Publikasikan</string>
+
+    <!-- B.1: Beranda Header, Status Operasional & Filter Periode -->
+    <string name="beranda_header_caption">Selamat Datang,</string>
+    <string name="beranda_header_fallback_name">Admin</string>
+    <string name="beranda_status_overline">STATUS OPERASIONAL</string>
+    <string name="beranda_status_badge_open">Buka</string>
+    <string name="beranda_status_badge_closed">Tutup</string>
+    <string name="beranda_status_title_open">Bank sampah buka</string>
+    <string name="beranda_status_title_closed">Bank sampah tutup</string>
+    <string name="beranda_status_subtitle_open">Siap menerima setoran warga</string>
+    <string name="beranda_status_subtitle_closed">Setoran warga belum diterima</string>
+    <string name="beranda_status_action_atur">Atur</string>
+    <string name="beranda_summary_title">Ringkasan</string>
+    <string name="beranda_period_hari">Hari</string>
+    <string name="beranda_period_minggu">Minggu</string>
+    <string name="beranda_period_bulan">Bulan</string>
 </resources>

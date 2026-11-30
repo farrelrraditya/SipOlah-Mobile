@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/sip_space_24">
+
+        <!-- 1. Header -->
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_page_header" />
+
+        <!-- 2. Kartu Status Operasional -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sip_screen_padding"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:background="@drawable/bg_status_card"
+            android:padding="@dimen/sip_space_20">
+
+            <TextView
+                android:id="@+id/tvStatusOverline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:letterSpacing="0.06"
+                android:text="@string/beranda_status_overline"
+                android:textColor="@color/sip_white_alpha_80"
+                android:textSize="@dimen/sip_text_11"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/tvStatusBadge"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_pill"
+                android:fontFamily="@font/inter"
+                android:paddingHorizontal="@dimen/sip_space_12"
+                android:paddingVertical="@dimen/sip_space_4"
+                android:text="@string/beranda_status_badge_open"
+                android:textColor="@color/sip_white"
+                android:textSize="@dimen/sip_text_12"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStatusTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:fontFamily="@font/inter"
+                android:text="@string/beranda_status_title_open"
+                android:textColor="@color/sip_white"
+                android:textSize="@dimen/sip_text_20"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvStatusOverline" />
+
+            <TextView
+                android:id="@+id/tvStatusSubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sip_space_8"
+                android:fontFamily="@font/inter"
+                android:text="@string/beranda_status_subtitle_open"
+                android:textColor="@color/sip_white_alpha_80"
+                android:textSize="@dimen/sip_text_12"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvStatusAtur"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvStatusTitle" />
+
+            <TextView
+                android:id="@+id/tvStatusAtur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:fontFamily="@font/inter"
+                android:paddingStart="@dimen/sip_space_8"
+                android:paddingTop="@dimen/sip_space_4"
+                android:paddingEnd="@dimen/sip_space_2"
+                android:paddingBottom="@dimen/sip_space_2"
+                android:text="@string/beranda_status_action_atur"
+                android:textColor="@color/sip_white"
+                android:textSize="@dimen/sip_text_14"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 3. Baris Ringkasan & Filter Periode -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sip_screen_padding"
+            android:layout_marginTop="@dimen/sip_space_20"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSummaryTitle"
+                style="@style/TextAppearance.SipOlah.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/beranda_summary_title"
+                android:textSize="@dimen/sip_text_18"
+                android:textStyle="bold" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupPeriod"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="@dimen/sip_space_4"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipHari"
+                    style="@style/Widget.SipOlah.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/sip_chip_height"
+                    android:checked="true"
+                    android:text="@string/beranda_period_hari"
+                    android:textColor="@color/selector_period_chip_text"
+                    app:checkedIconVisible="false"
+                    app:chipBackgroundColor="@color/selector_period_chip_bg"
+                    app:chipMinTouchTargetSize="@dimen/sip_chip_height"
+                    app:chipStrokeWidth="0dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipMinggu"
+                    style="@style/Widget.SipOlah.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/sip_chip_height"
+                    android:text="@string/beranda_period_minggu"
+                    android:textColor="@color/selector_period_chip_text"
+                    app:checkedIconVisible="false"
+                    app:chipBackgroundColor="@color/selector_period_chip_bg"
+                    app:chipMinTouchTargetSize="@dimen/sip_chip_height"
+                    app:chipStrokeWidth="0dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBulan"
+                    style="@style/Widget.SipOlah.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/sip_chip_height"
+                    android:text="@string/beranda_period_bulan"
+                    android:textColor="@color/selector_period_chip_text"
+                    app:checkedIconVisible="false"
+                    app:chipBackgroundColor="@color/selector_period_chip_bg"
+                    app:chipMinTouchTargetSize="@dimen/sip_chip_height"
+                    app:chipStrokeWidth="0dp" />
+            </com.google.android.material.chip.ChipGroup>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
