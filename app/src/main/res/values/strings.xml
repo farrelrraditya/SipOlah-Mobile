@@ -110,4 +110,10 @@
     <string name="olah_create_batch_helper_no_type">Belum ada jenis olahan, tambahkan di Pengaturan.</string>
     <string name="olah_create_batch_snackbar_started">Batch %s dimulai</string>
     <string name="olah_create_batch_snackbar_failed">Gagal membuat batch</string>
+
+    <!-- Dialog Tandai Selesai (O.3) -->
+    <string name="olah_confirm_finish_title">Tandai batch selesai?</string>
+    <string name="olah_confirm_finish_message">Batch %s akan dipindahkan ke Riwayat Olah.</string>
+    <string name="olah_confirm_finish_negative">Batal</string>
+    <string name="olah_confirm_finish_positive">Tandai Selesai</string>
 </resources>

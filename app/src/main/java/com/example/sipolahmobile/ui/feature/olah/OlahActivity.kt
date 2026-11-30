@@ -97,7 +97,7 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
         // 5. Observe ViewModel
         observeData()
 
-        // 6. Fragment result dari BuatBatchSheetFragment
+        // 6. Fragment result dari BuatBatchSheetFragment & OlahConfirmDialogFragment
         supportFragmentManager.setFragmentResultListener(
             BuatBatchSheetFragment.REQUEST_KEY,
             this
@@ -105,6 +105,17 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
             val code = bundle.getString(BuatBatchSheetFragment.RESULT_BATCH_CODE)
             if (!code.isNullOrBlank()) {
                 viewModel.showSnackbar(getString(R.string.olah_create_batch_snackbar_started, code))
+            }
+        }
+
+        supportFragmentManager.setFragmentResultListener(
+            OlahConfirmDialogFragment.REQUEST_KEY_FINISH,
+            this
+        ) { _, bundle ->
+            val batchId = bundle.getLong(OlahConfirmDialogFragment.RESULT_BATCH_ID, -1L)
+            val batchCode = bundle.getString(OlahConfirmDialogFragment.RESULT_BATCH_CODE).orEmpty()
+            if (batchId > 0L) {
+                viewModel.markFinished(batchId, batchCode)
             }
         }
     }
@@ -235,7 +246,17 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
     }
 
     private fun onFinishBatchClicked(item: BatchListItem) {
-        // Akan dihubungkan dengan dialog konfirmasi di Fokus O.3
+        if (supportFragmentManager.findFragmentByTag(OlahConfirmDialogFragment.TAG) == null) {
+            OlahConfirmDialogFragment.newInstance(
+                requestKey = OlahConfirmDialogFragment.REQUEST_KEY_FINISH,
+                batchId = item.id,
+                batchCode = item.code,
+                title = getString(R.string.olah_confirm_finish_title),
+                message = getString(R.string.olah_confirm_finish_message, item.code),
+                positiveText = getString(R.string.olah_confirm_finish_positive),
+                negativeText = getString(R.string.olah_confirm_finish_negative)
+            ).show(supportFragmentManager, OlahConfirmDialogFragment.TAG)
+        }
     }
 
     private fun onRecordResultClicked(item: BatchListItem) {
