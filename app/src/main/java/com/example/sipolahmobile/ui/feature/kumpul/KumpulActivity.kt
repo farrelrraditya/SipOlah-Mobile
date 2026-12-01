@@ -122,7 +122,9 @@ class KumpulActivity : BaseTabActivity<ActivityKumpulBinding>() {
             startActivity(intent)
         }
 
-        handleIntentExtras(intent)
+        if (savedInstanceState == null) {
+            handleIntentExtras(intent)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -143,7 +143,9 @@ class OlahActivity : BaseTabActivity<ActivityOlahBinding>() {
             }
         }
 
-        handleIntentExtras(intent)
+        if (savedInstanceState == null) {
+            handleIntentExtras(intent)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
