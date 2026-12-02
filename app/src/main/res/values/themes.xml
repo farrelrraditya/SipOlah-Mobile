@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base Theme: Theme.SipOlah based on Material 3 Light NoActionBar -->
     <style name="Theme.SipOlah" parent="Theme.Material3.Light.NoActionBar">
         <!-- Brand Colors -->
@@ -9,9 +9,16 @@
         <item name="colorOnPrimaryContainer">@color/sip_primary</item>
 
         <!-- Surfaces & Canvas -->
-        <item name="colorSurface">@color/sip_surface</item>
+        <item name="colorSurface">@color/sip_white</item>
+        <item name="colorSurfaceContainerLowest">@color/sip_white</item>
+        <item name="colorSurfaceContainerLow">@color/sip_white</item>
+        <item name="colorSurfaceContainer">@color/sip_white</item>
+        <item name="colorSurfaceContainerHigh">@color/sip_white</item>
+        <item name="colorSurfaceContainerHighest">@color/sip_white</item>
         <item name="colorOnSurface">@color/sip_text_primary</item>
         <item name="colorOnSurfaceVariant">@color/sip_text_secondary</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="elevationOverlayColor">@android:color/transparent</item>
 
         <!-- Error & Outline -->
         <item name="colorError">@color/sip_error</item>
@@ -20,8 +27,9 @@
         <!-- Window Appearance -->
         <item name="android:windowBackground">@drawable/bg_gradient</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sip_white</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
 
         <!-- Typography Family -->
         <item name="fontFamily">@font/inter</item>

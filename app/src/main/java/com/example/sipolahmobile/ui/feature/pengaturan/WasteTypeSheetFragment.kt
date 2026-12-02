@@ -35,6 +35,7 @@ class WasteTypeSheetFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val masterRepo = (requireActivity().application as SipOlahApp).container.masterRepository
+        binding.btnClose.setOnClickListener { dismiss() }
         val adapter = WasteTypeAdapter { item ->
             editingItem = item
             binding.tvFormTitle.text = "Edit Tarif ${item.name}"
@@ -45,6 +46,7 @@ class WasteTypeSheetFragment : BottomSheetDialogFragment() {
         }
 
         binding.rvWasteTypes.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvWasteTypes.isNestedScrollingEnabled = false
         binding.rvWasteTypes.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {

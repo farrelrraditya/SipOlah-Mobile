@@ -95,7 +95,7 @@ class PengaturanActivity : BaseTabActivity<ActivityPengaturanBinding>() {
             }
         }
         binding.menuJenisOlahan.root.setOnClickListener {
-            Snackbar.make(binding.root, "Kelola Jenis Olahan aktif di Tahap 1", Snackbar.LENGTH_SHORT).show()
+            ProcessingTypeSheetFragment().show(supportFragmentManager, "ProcessingTypeSheet")
         }
 
         // Menu 3: PIC Pengolah

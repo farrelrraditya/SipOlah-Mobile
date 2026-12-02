@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/sip_surface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/sip_space_20">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/TextAppearance.SipOlah.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/pengaturan_proc_title"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnClose"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btnClose"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_close"
+                android:src="@drawable/ic_close"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/sip_text_secondary" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvProcessingTypes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_12" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sip_divider_height"
+            android:layout_marginTop="@dimen/sip_space_12"
+            android:background="@color/sip_strip_bg" />
+
+        <TextView
+            android:id="@+id/tvFormTitle"
+            style="@style/TextAppearance.SipOlah.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_12"
+            android:text="@string/pengaturan_proc_add_title"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilProcName"
+            style="@style/Widget.SipOlah.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:hint="@string/pengaturan_proc_name_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etProcName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/TextAppearance.SipOlah.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:text="@string/pengaturan_proc_unit_label" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupUnit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_4"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUnitKg"
+                style="@style/Widget.SipOlah.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/sip_chip_height"
+                android:checked="true"
+                android:text="@string/pengaturan_proc_unit_kg"
+                android:textColor="@color/selector_period_chip_text"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/selector_period_chip_bg"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUnitBuah"
+                style="@style/Widget.SipOlah.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/sip_chip_height"
+                android:text="@string/pengaturan_proc_unit_buah"
+                android:textColor="@color/selector_period_chip_text"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/selector_period_chip_bg"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUnitLiter"
+                style="@style/Widget.SipOlah.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/sip_chip_height"
+                android:text="@string/pengaturan_proc_unit_liter"
+                android:textColor="@color/selector_period_chip_text"
+                app:checkedIconVisible="false"
+                app:chipBackgroundColor="@color/selector_period_chip_bg"
+                app:chipStrokeWidth="0dp" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilProcValue"
+            style="@style/Widget.SipOlah.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:hint="@string/pengaturan_proc_value_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etProcValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilProcDesc"
+            style="@style/Widget.SipOlah.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:hint="@string/pengaturan_proc_desc_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etProcDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/TextAppearance.SipOlah.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_12"
+            android:text="@string/pengaturan_proc_comp_label" />
+
+        <LinearLayout
+            android:id="@+id/containerCompositions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_4"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvProcError"
+            style="@style/TextAppearance.SipOlah.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_4"
+            android:textColor="@color/sip_error"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSubmitProc"
+            style="@style/Widget.SipOlah.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_16"
+            android:text="@string/pengaturan_proc_btn_add" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelEdit"
+            style="@style/Widget.SipOlah.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sip_space_8"
+            android:text="@string/pengaturan_proc_btn_cancel_edit"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

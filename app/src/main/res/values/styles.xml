@@ -207,6 +207,7 @@
         <item name="cardCornerRadius">@dimen/sip_radius_card</item>
         <item name="cardElevation">2dp</item>
         <item name="cardBackgroundColor">@color/sip_white</item>
+        <item name="cardForegroundColor">@android:color/transparent</item>
         <item name="strokeWidth">0dp</item>
     </style>
 
@@ -253,6 +254,7 @@
     <!-- Bottom Nav -->
     <style name="Widget.SipOlah.BottomNav" parent="Widget.Material3.BottomNavigationView">
         <item name="android:background">@color/sip_white</item>
+        <item name="backgroundTint">@color/sip_white</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.SipOlah.BottomNav.Indicator</item>
         <item name="itemIconTint">@color/sip_primary</item>
         <item name="itemTextColor">@color/sip_text_primary</item>
@@ -276,6 +278,7 @@
     <!-- Overlays for Dialog & Sheet -->
     <style name="ThemeOverlay.SipOlah.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.SipOlah.BottomSheet.Modal</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 
     <style name="Widget.SipOlah.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
@@ -286,5 +289,6 @@
     <style name="ThemeOverlay.SipOlah.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="shapeAppearance">@style/ShapeAppearance.SipOlah.Dialog</item>
         <item name="backgroundTint">@color/sip_white</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 </resources>

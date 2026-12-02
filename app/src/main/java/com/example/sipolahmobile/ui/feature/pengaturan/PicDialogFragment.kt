@@ -32,6 +32,7 @@ class PicDialogFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         dialog?.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        binding.btnClose.setOnClickListener { dismiss() }
 
         val masterRepo = (requireActivity().application as SipOlahApp).container.masterRepository
         val adapter = PicAdapter()
@@ -79,6 +80,14 @@ class PicDialogFragment : DialogFragment() {
                 }
                 binding.btnAddPic.isEnabled = true
             }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.let { window ->
+            val width = (resources.displayMetrics.widthPixels * 0.90).toInt()
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
     }
 

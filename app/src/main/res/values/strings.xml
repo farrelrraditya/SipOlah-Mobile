@@ -166,4 +166,28 @@
     <string name="beranda_offline_title">Simulasi mode luring</string>
     <string name="beranda_offline_subtitle">Tampilkan peringatan koneksi</string>
     <string name="beranda_offline_banner">Data mungkin belum terbaru</string>
+
+    <!-- Pengaturan Modal & Sheet -->
+    <string name="action_close">Tutup</string>
+    <string name="pengaturan_pic_title">PIC Pengolah</string>
+    <string name="pengaturan_waste_title">Jenis Sampah &amp; Tarif</string>
+    <string name="pengaturan_proc_title">Jenis Olahan &amp; Komposisi</string>
+    <string name="pengaturan_proc_add_title">Tambah Jenis Olahan</string>
+    <string name="pengaturan_proc_edit_title">Edit %1$s</string>
+    <string name="pengaturan_proc_name_hint">Nama produk olahan</string>
+    <string name="pengaturan_proc_unit_label">Satuan</string>
+    <string name="pengaturan_proc_unit_kg">kg</string>
+    <string name="pengaturan_proc_unit_buah">buah</string>
+    <string name="pengaturan_proc_unit_liter">liter</string>
+    <string name="pengaturan_proc_value_hint">Nilai per satuan (Rp)</string>
+    <string name="pengaturan_proc_desc_hint">Deskripsi (opsional)</string>
+    <string name="pengaturan_proc_comp_label">Komposisi bahan sampah</string>
+    <string name="pengaturan_proc_btn_add">Tambah Jenis Olahan</string>
+    <string name="pengaturan_proc_btn_save">Simpan Perubahan</string>
+    <string name="pengaturan_proc_btn_cancel_edit">Batal Edit</string>
+    <string name="pengaturan_proc_err_name">Nama produk olahan wajib diisi</string>
+    <string name="pengaturan_proc_err_value">Nilai per satuan harus lebih dari 0</string>
+    <string name="pengaturan_proc_err_comp">Pilih minimal 1 bahan sampah</string>
+    <string name="pengaturan_proc_added">Jenis olahan ditambahkan</string>
+    <string name="pengaturan_proc_updated">Jenis olahan diperbarui</string>
 </resources>
