@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
@@ -37,8 +38,12 @@ class PicDialogFragment : DialogFragment() {
         val masterRepo = (requireActivity().application as SipOlahApp).container.masterRepository
         val adapter = PicAdapter()
         binding.rvPic.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvPic.isNestedScrollingEnabled = false
         binding.rvPic.adapter = adapter
 
+        viewLifecycleOwner.lifecycleScope.launch {
+            masterRepo.syncPic()
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             masterRepo.getAllPic().collectLatest { adapter.submitList(it) }
         }
@@ -75,8 +80,10 @@ class PicDialogFragment : DialogFragment() {
                     binding.etPicWhatsapp.text?.clear()
                     Snackbar.make(requireActivity().findViewById(android.R.id.content), "PIC ditambahkan", Snackbar.LENGTH_SHORT).show()
                 } else {
-                    binding.tvPicError.text = res.exceptionOrNull()?.message ?: "Gagal menambah PIC"
+                    val msg = res.exceptionOrNull()?.message ?: "Gagal menambah PIC"
+                    binding.tvPicError.text = msg
                     binding.tvPicError.visibility = View.VISIBLE
+                    Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
                 }
                 binding.btnAddPic.isEnabled = true
             }

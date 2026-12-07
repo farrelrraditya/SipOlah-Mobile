@@ -16,6 +16,41 @@
             android:id="@+id/header"
             layout="@layout/view_page_header" />
 
+        <!-- Banner Peringatan Koneksi (otomatis tampil saat offline / gagal ke server) -->
+        <LinearLayout
+            android:id="@+id/bannerOffline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sip_screen_padding"
+            android:layout_marginTop="@dimen/sip_space_4"
+            android:layout_marginBottom="@dimen/sip_space_8"
+            android:background="@drawable/bg_warning_banner"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/sip_space_12"
+            android:paddingVertical="@dimen/sip_space_8"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/sip_stat_icon_size"
+                android:layout_height="@dimen/sip_stat_icon_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_info"
+                app:tint="@color/sip_warning_text" />
+
+            <TextView
+                android:id="@+id/tvOfflineBanner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sip_space_8"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter"
+                android:text="@string/pengaturan_offline_banner"
+                android:textColor="@color/sip_warning_text"
+                android:textSize="@dimen/sip_text_12"
+                android:textStyle="bold" />
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -76,15 +111,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Petugas Bank Sampah" />
-
-                        <TextView
-                            android:id="@+id/tvProfileEmail"
-                            style="@style/TextAppearance.SipOlah.Caption"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="admin@sumberarum.desa.id"
-                            android:textSize="11sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

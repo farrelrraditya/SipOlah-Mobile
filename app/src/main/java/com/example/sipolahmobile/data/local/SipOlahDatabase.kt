@@ -23,7 +23,7 @@ import com.example.sipolahmobile.data.local.entity.*
         BatchEntity::class,
         BatchMaterialEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(Converters::class)

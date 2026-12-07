@@ -76,9 +76,9 @@ class BerandaViewModel(
 
     val pending: LiveData<PendingCounts?> = dataSource.observePending().asLiveData()
 
-    // Keadaan simulasi luring hanya disimpan di memori (tidak persisten)
-    private val _offlineSimulated = MutableLiveData(false)
-    val offlineSimulated: LiveData<Boolean> = _offlineSimulated
+    // Status koneksi terakhir ke server (in-memory) untuk banner peringatan offline
+    private val _isOffline = MutableLiveData(false)
+    val isOffline: LiveData<Boolean> = _isOffline
 
     fun selectPeriod(period: Period) {
         if (savedStateHandle.get<Period>(KEY_SELECTED_PERIOD) != period) {
@@ -86,9 +86,9 @@ class BerandaViewModel(
         }
     }
 
-    fun setOfflineSimulated(enabled: Boolean) {
-        if (_offlineSimulated.value != enabled) {
-            _offlineSimulated.value = enabled
+    fun setOffline(offline: Boolean) {
+        if (_isOffline.value != offline) {
+            _isOffline.value = offline
         }
     }
 

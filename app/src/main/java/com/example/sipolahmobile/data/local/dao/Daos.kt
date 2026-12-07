@@ -24,6 +24,15 @@ interface AdminUserDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(admin: AdminUserEntity)
+
+    @Query("DELETE FROM admin_user")
+    suspend fun deleteAll()
+
+    @Transaction
+    suspend fun replaceProfile(admin: AdminUserEntity) {
+        deleteAll()
+        insert(admin)
+    }
 }
 
 @Dao
@@ -52,6 +61,18 @@ interface WasteTypeDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(wasteType: WasteTypeEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(wasteType: WasteTypeEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<WasteTypeEntity>)
+
+    @Query("UPDATE waste_type SET is_active = 0 WHERE id NOT IN (:activeIds)")
+    suspend fun deactivateMissing(activeIds: List<Long>)
+
+    @Query("UPDATE waste_type SET is_active = 0")
+    suspend fun deactivateAll()
+
     @Query("UPDATE waste_type SET tariff_per_unit = :tariff WHERE id = :id")
     suspend fun updateTariff(id: Long, tariff: Long)
 
@@ -73,6 +94,15 @@ interface ProcessingTypeDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(processingType: ProcessingTypeEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(processingType: ProcessingTypeEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<ProcessingTypeEntity>)
+
+    @Query("SELECT * FROM processing_type WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): ProcessingTypeEntity?
+
     @Query("UPDATE processing_type SET value_per_unit = :valuePerUnit, unit = :unit, description = :desc WHERE id = :id")
     suspend fun update(id: Long, valuePerUnit: Long, unit: String, desc: String)
 
@@ -87,6 +117,18 @@ interface ProcessingTypeDao {
 
     @Query("SELECT waste_type_id FROM processing_composition WHERE processing_type_id = :typeId")
     suspend fun getCompositionWasteTypeIds(typeId: Long): List<Long>
+
+    @Query("DELETE FROM processing_composition WHERE processing_type_id NOT IN (:activeIds)")
+    suspend fun deleteMissingCompositions(activeIds: List<Long>)
+
+    @Query("DELETE FROM processing_composition")
+    suspend fun deleteAllCompositions()
+
+    @Query("DELETE FROM processing_type WHERE id NOT IN (:activeIds)")
+    suspend fun deleteMissing(activeIds: List<Long>)
+
+    @Query("DELETE FROM processing_type")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -94,14 +136,29 @@ interface PicDao {
     @Query("SELECT * FROM pic ORDER BY id ASC")
     fun getAllFlow(): Flow<List<PicEntity>>
 
+    @Query("SELECT * FROM pic ORDER BY id ASC")
+    suspend fun getAllList(): List<PicEntity>
+
     @Query("SELECT COUNT(*) FROM pic")
     fun countFlow(): Flow<Int>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(pic: PicEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(pic: PicEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<PicEntity>)
+
     @Query("SELECT * FROM pic WHERE whatsapp = :whatsapp LIMIT 1")
     suspend fun getByWhatsapp(whatsapp: String): PicEntity?
+
+    @Query("DELETE FROM pic WHERE id NOT IN (:activeIds)")
+    suspend fun deleteMissing(activeIds: List<Long>)
+
+    @Query("DELETE FROM pic")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -117,6 +174,18 @@ interface ResidentDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(resident: ResidentEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(resident: ResidentEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<ResidentEntity>)
+
+    @Query("DELETE FROM resident WHERE id NOT IN (:activeIds)")
+    suspend fun deleteMissing(activeIds: List<Long>)
+
+    @Query("DELETE FROM resident")
+    suspend fun deleteAll()
 }
 
 data class DepositWithResident(

@@ -165,7 +165,7 @@
     <string name="beranda_pending_record">Batch siap dicatat</string>
     <string name="beranda_offline_title">Simulasi mode luring</string>
     <string name="beranda_offline_subtitle">Tampilkan peringatan koneksi</string>
-    <string name="beranda_offline_banner">Data mungkin belum terbaru</string>
+    <string name="beranda_offline_banner">Mode Offline. Status mungkin belum terbaru.</string>
 
     <!-- Pengaturan Modal & Sheet -->
     <string name="action_close">Tutup</string>
@@ -190,4 +190,6 @@
     <string name="pengaturan_proc_err_comp">Pilih minimal 1 bahan sampah</string>
     <string name="pengaturan_proc_added">Jenis olahan ditambahkan</string>
     <string name="pengaturan_proc_updated">Jenis olahan diperbarui</string>
+    <string name="pengaturan_offline_banner">Mode Offline. Data mungkin belum terbaru.</string>
+    <string name="login_error_invalid">Username atau password salah</string>
 </resources>

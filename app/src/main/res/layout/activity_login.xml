@@ -27,10 +27,7 @@
                 android:id="@+id/ivLogo"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:background="@drawable/bg_avatar"
-                android:padding="10dp"
-                android:src="@drawable/ic_recycling"
-                app:tint="@color/sip_white" />
+                android:src="@drawable/ic_logo" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -185,17 +182,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Masuk" />
-
-                <!-- Demo helper -->
-                <TextView
-                    android:id="@+id/tvDemo"
-                    style="@style/TextAppearance.SipOlah.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="12dp"
-                    android:text="Demo: admin / admin123"
-                    android:textColor="@color/sip_warning_text" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

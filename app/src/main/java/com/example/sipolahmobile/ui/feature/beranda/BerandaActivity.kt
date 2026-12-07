@@ -10,8 +10,10 @@ import androidx.activity.viewModels
 import androidx.lifecycle.AbstractSavedStateViewModelFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.lifecycleScope
 import com.example.sipolahmobile.R
 import com.example.sipolahmobile.SipOlahApp
+import kotlinx.coroutines.launch
 import com.example.sipolahmobile.databinding.ActivityBerandaBinding
 import com.example.sipolahmobile.domain.model.DepositStatus
 import com.example.sipolahmobile.domain.model.OlahTab
@@ -61,13 +63,21 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         setupStatusCard()
         setupPeriodFilter()
         setupPendingActions()
-        setupOfflineToggle()
         observeViewModel()
     }
 
     override fun onResume() {
         super.onResume()
         viewModel.onResume()
+        val container = (application as SipOlahApp).container
+        lifecycleScope.launch {
+            container.authRepository.refreshProfile()
+            val connected = container.settingRepository.syncStatus()
+            viewModel.setOffline(!connected)
+            if (connected) {
+                container.masterRepository.syncAllMaster()
+            }
+        }
     }
 
     private fun setupHeader() {
@@ -110,12 +120,6 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
         }
         binding.layoutPendingRecord.setOnClickListener {
             openOlah(OlahTab.HASIL)
-        }
-    }
-
-    private fun setupOfflineToggle() {
-        binding.switchOffline.setOnCheckedChangeListener { _, isChecked ->
-            viewModel.setOfflineSimulated(isChecked)
         }
     }
 
@@ -185,11 +189,8 @@ class BerandaActivity : BaseTabActivity<ActivityBerandaBinding>() {
             }
         }
 
-        viewModel.offlineSimulated.observe(this) { isOffline ->
+        viewModel.isOffline.observe(this) { isOffline ->
             binding.bannerOffline.visibility = if (isOffline) View.VISIBLE else View.GONE
-            if (binding.switchOffline.isChecked != isOffline) {
-                binding.switchOffline.isChecked = isOffline
-            }
         }
     }
 

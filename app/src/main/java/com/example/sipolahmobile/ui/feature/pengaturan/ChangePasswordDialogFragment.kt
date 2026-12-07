@@ -41,8 +41,8 @@ class ChangePasswordDialogFragment : DialogFragment() {
                 binding.tvErrorOldPass.visibility = View.VISIBLE
                 return@setOnClickListener
             }
-            if (newPass.length < 6) {
-                binding.tvErrorNewPass.text = "Password baru minimal 6 karakter"
+            if (newPass.length < 8) {
+                binding.tvErrorNewPass.text = "Password baru minimal 8 karakter"
                 binding.tvErrorNewPass.visibility = View.VISIBLE
                 return@setOnClickListener
             }

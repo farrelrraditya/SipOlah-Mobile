@@ -9,13 +9,18 @@ class SessionManager(context: Context) {
 
     fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
 
-    fun setLoggedIn(loggedIn: Boolean, username: String? = null) {
+    fun setLoggedIn(loggedIn: Boolean, username: String? = null, token: String? = null) {
         prefs.edit().apply {
             putBoolean(KEY_IS_LOGGED_IN, loggedIn)
             putString(KEY_USERNAME, username)
+            if (token != null) {
+                putString(KEY_AUTH_TOKEN, token)
+            }
             apply()
         }
     }
+
+    fun getAuthToken(): String? = prefs.getString(KEY_AUTH_TOKEN, null)
 
     fun loggedInUsername(): String? = prefs.getString(KEY_USERNAME, null)
 
@@ -26,5 +31,6 @@ class SessionManager(context: Context) {
     companion object {
         private const val KEY_IS_LOGGED_IN = "is_logged_in"
         private const val KEY_USERNAME = "username"
+        private const val KEY_AUTH_TOKEN = "auth_token"
     }
 }

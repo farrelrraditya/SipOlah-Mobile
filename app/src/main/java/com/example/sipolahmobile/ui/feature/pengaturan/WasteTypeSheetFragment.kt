@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -50,6 +51,9 @@ class WasteTypeSheetFragment : BottomSheetDialogFragment() {
         binding.rvWasteTypes.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
+            masterRepo.syncWasteTypes()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
             masterRepo.getActiveWasteTypes().collectLatest { adapter.submitList(it) }
         }
 
@@ -67,26 +71,38 @@ class WasteTypeSheetFragment : BottomSheetDialogFragment() {
             }
 
             val currentEdit = editingItem
-            lifecycleScope.launch {
+            if (currentEdit == null && name.isEmpty()) {
+                binding.tvWasteError.text = "Nama jenis sampah wajib diisi"
+                binding.tvWasteError.visibility = View.VISIBLE
+                return@setOnClickListener
+            }
+
+            binding.btnSubmitWaste.isEnabled = false
+            viewLifecycleOwner.lifecycleScope.launch {
                 if (currentEdit != null) {
-                    masterRepo.updateTariff(currentEdit.id, tariff)
-                    Snackbar.make(requireActivity().findViewById(android.R.id.content), "Tarif diperbarui", Snackbar.LENGTH_SHORT).show()
-                    resetForm()
-                } else {
-                    if (name.isEmpty()) {
-                        binding.tvWasteError.text = "Nama jenis sampah wajib diisi"
+                    val res = masterRepo.updateTariff(currentEdit.id, tariff)
+                    if (res.isSuccess) {
+                        Snackbar.make(requireActivity().findViewById(android.R.id.content), "Tarif diperbarui", Snackbar.LENGTH_SHORT).show()
+                        resetForm()
+                    } else {
+                        val msg = res.exceptionOrNull()?.message ?: "Gagal memperbarui tarif"
+                        binding.tvWasteError.text = msg
                         binding.tvWasteError.visibility = View.VISIBLE
-                        return@launch
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
                     }
+                } else {
                     val res = masterRepo.addWasteType(name, "kg", tariff)
                     if (res.isSuccess) {
                         Snackbar.make(requireActivity().findViewById(android.R.id.content), "Jenis sampah ditambahkan", Snackbar.LENGTH_SHORT).show()
                         resetForm()
                     } else {
-                        binding.tvWasteError.text = res.exceptionOrNull()?.message ?: "Gagal"
+                        val msg = res.exceptionOrNull()?.message ?: "Gagal"
+                        binding.tvWasteError.text = msg
                         binding.tvWasteError.visibility = View.VISIBLE
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
                     }
                 }
+                binding.btnSubmitWaste.isEnabled = true
             }
         }
     }

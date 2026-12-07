@@ -36,7 +36,6 @@
         android:layout_height="36dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Edit Tarif"
-        android:src="@drawable/ic_sync"
-        app:tint="@color/sip_text_secondary" />
+        android:src="@drawable/ic_edit" />
 
 </LinearLayout>

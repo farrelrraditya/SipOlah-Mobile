@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -54,6 +55,10 @@ class ProcessingTypeSheetFragment : BottomSheetDialogFragment() {
         binding.rvProcessingTypes.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
+            masterRepo.syncWasteTypes()
+            masterRepo.syncProcessingTypes()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
             masterRepo.getAllProcessingTypes().collectLatest { adapter.submitList(it) }
         }
 
@@ -93,19 +98,23 @@ class ProcessingTypeSheetFragment : BottomSheetDialogFragment() {
             binding.btnSubmitProc.isEnabled = false
             viewLifecycleOwner.lifecycleScope.launch {
                 if (currentEdit != null) {
-                    masterRepo.updateProcessingType(
+                    val res = masterRepo.updateProcessingType(
                         id = currentEdit.id,
                         unit = unit,
                         value = value,
                         desc = desc,
                         ingredientIds = selectedIds
                     )
-                    Snackbar.make(
-                        requireActivity().findViewById(android.R.id.content),
-                        getString(R.string.pengaturan_proc_updated),
-                        Snackbar.LENGTH_SHORT
-                    ).show()
-                    resetForm()
+                    if (res.isSuccess) {
+                        Snackbar.make(
+                            requireActivity().findViewById(android.R.id.content),
+                            getString(R.string.pengaturan_proc_updated),
+                            Snackbar.LENGTH_SHORT
+                        ).show()
+                        resetForm()
+                    } else {
+                        showError(res.exceptionOrNull()?.message ?: "Gagal memperbarui jenis olahan")
+                    }
                 } else {
                     val res = masterRepo.addProcessingType(
                         name = name,
@@ -180,6 +189,7 @@ class ProcessingTypeSheetFragment : BottomSheetDialogFragment() {
     private fun showError(msg: String) {
         binding.tvProcError.text = msg
         binding.tvProcError.visibility = View.VISIBLE
+        Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
     }
 
     private fun resetForm() {

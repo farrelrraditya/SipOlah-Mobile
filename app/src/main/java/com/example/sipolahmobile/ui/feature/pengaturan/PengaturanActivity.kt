@@ -3,6 +3,7 @@ package com.example.sipolahmobile.ui.feature.pengaturan
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
@@ -38,13 +39,20 @@ class PengaturanActivity : BaseTabActivity<ActivityPengaturanBinding>() {
         binding.header.tvHeaderTitle.text = "Pengaturan"
         binding.header.tvAvatarInitials.text = "AD"
 
-        // 2. Profil
+        // 2. Profil & Sinkronisasi Master/Status
+        lifecycleScope.launch {
+            authRepo.refreshProfile()
+            val connected = settingRepo.syncStatus()
+            binding.bannerOffline.visibility = if (connected) View.GONE else View.VISIBLE
+            if (connected) {
+                masterRepo.syncAllMaster()
+            }
+        }
         lifecycleScope.launch {
             authRepo.getProfileFlow().collectLatest { profile ->
                 profile?.let {
                     binding.tvProfileName.text = it.displayName
                     binding.tvProfileRole.text = it.roleLabel
-                    binding.tvProfileEmail.text = it.email
                     binding.tvProfileAvatar.text = Initials.of(it.displayName)
                     binding.header.tvAvatarInitials.text = Initials.of(it.displayName)
                 }
@@ -67,9 +75,23 @@ class PengaturanActivity : BaseTabActivity<ActivityPengaturanBinding>() {
             }
         }
 
-        binding.swStatus.setOnCheckedChangeListener { _, isChecked ->
+        binding.swStatus.setOnClickListener {
+            val targetOpen = binding.swStatus.isChecked
+            binding.swStatus.isEnabled = false
             lifecycleScope.launch {
-                settingRepo.setOpen(isChecked)
+                val res = settingRepo.setOpen(targetOpen)
+                if (res.isFailure) {
+                    binding.swStatus.isChecked = !targetOpen
+                    binding.bannerOffline.visibility = View.VISIBLE
+                    Snackbar.make(
+                        binding.root,
+                        res.exceptionOrNull()?.message ?: "Gagal memperbarui status",
+                        Snackbar.LENGTH_SHORT
+                    ).show()
+                } else {
+                    binding.bannerOffline.visibility = View.GONE
+                }
+                binding.swStatus.isEnabled = true
             }
         }
 
@@ -125,12 +147,14 @@ class PengaturanActivity : BaseTabActivity<ActivityPengaturanBinding>() {
                 .setMessage("Anda akan kembali ke halaman login.")
                 .setNegativeButton("Batal", null)
                 .setPositiveButton("Keluar") { _, _ ->
-                    authRepo.logout()
-                    val intent = Intent(this, LoginActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    lifecycleScope.launch {
+                        authRepo.logout()
+                        val intent = Intent(this@PengaturanActivity, LoginActivity::class.java).apply {
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        }
+                        startActivity(intent)
+                        finish()
                     }
-                    startActivity(intent)
-                    finish()
                 }
                 .show()
         }

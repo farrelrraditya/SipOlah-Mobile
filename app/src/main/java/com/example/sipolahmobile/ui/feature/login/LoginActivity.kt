@@ -22,11 +22,15 @@ class LoginActivity : AppCompatActivity() {
 
         val authRepo = (application as SipOlahApp).container.authRepository
 
+        var isResettingInput = false
+
         fun validateInputs() {
             val u = binding.etUsername.text?.toString()?.trim().orEmpty()
             val p = binding.etPassword.text?.toString().orEmpty()
             binding.btnLogin.isEnabled = u.isNotEmpty() && p.isNotEmpty()
-            binding.tvError.visibility = View.GONE
+            if (!isResettingInput) {
+                binding.tvError.visibility = View.GONE
+            }
         }
 
         binding.etUsername.doAfterTextChanged { validateInputs() }
@@ -38,19 +42,24 @@ class LoginActivity : AppCompatActivity() {
             val u = binding.etUsername.text?.toString()?.trim().orEmpty()
             val p = binding.etPassword.text?.toString().orEmpty()
 
+            binding.tvError.visibility = View.GONE
             binding.btnLogin.isEnabled = false
             lifecycleScope.launch {
-                val success = authRepo.login(u, p)
-                if (success) {
+                val result = authRepo.login(u, p)
+                if (result.isSuccess) {
                     val intent = Intent(this@LoginActivity, BerandaActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     }
                     startActivity(intent)
                     finish()
                 } else {
-                    binding.tvError.visibility = View.VISIBLE
+                    isResettingInput = true
                     binding.etPassword.text?.clear()
-                    binding.btnLogin.isEnabled = true
+                    isResettingInput = false
+                    binding.tvError.text = result.exceptionOrNull()?.message
+                        ?: getString(com.example.sipolahmobile.R.string.login_error_invalid)
+                    binding.tvError.visibility = View.VISIBLE
+                    binding.btnLogin.isEnabled = false
                 }
             }
         }

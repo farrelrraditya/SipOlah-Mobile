@@ -18,6 +18,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        buildConfigField("String", "API_BASE_URL", "\"https://backendpad23-production.up.railway.app/api/v1/\"")
+
         // Ekspor skema Room ke folder schemas/
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
@@ -64,6 +66,12 @@ dependencies {
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
+
+    // Networking (REST API)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
 
     // Testing
     testImplementation(libs.junit)

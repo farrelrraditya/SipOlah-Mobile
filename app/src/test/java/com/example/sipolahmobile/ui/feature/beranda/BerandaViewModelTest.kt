@@ -149,13 +149,13 @@ class BerandaViewModelTest {
     }
 
     @Test
-    fun offlineSimulated_defaultsToFalse_andUpdatesInMemory() {
-        assertEquals(false, viewModel.offlineSimulated.value)
+    fun isOffline_defaultsToFalse_andUpdates() {
+        assertEquals(false, viewModel.isOffline.value)
 
-        viewModel.setOfflineSimulated(true)
-        assertEquals(true, viewModel.offlineSimulated.value)
+        viewModel.setOffline(true)
+        assertEquals(true, viewModel.isOffline.value)
 
-        viewModel.setOfflineSimulated(false)
-        assertEquals(false, viewModel.offlineSimulated.value)
+        viewModel.setOffline(false)
+        assertEquals(false, viewModel.isOffline.value)
     }
 }
